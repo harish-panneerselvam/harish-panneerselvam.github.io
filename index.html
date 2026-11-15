@@ -2,124 +2,93 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Apply a saved theme before first paint (falls back to the OS setting) -->
+    <script>
+      try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+
     <!-- Primary Meta Tags -->
-    <title>Harish Panneer Selvam - Physics-Guided ML Engineer & Researcher | NREL</title>
-    <meta name="title" content="Harish Panneer Selvam - Physics-Guided ML Engineer & Researcher | NREL" />
-    <meta name="description" content="Harish Panneer Selvam is a mechanical engineering generalist who codes, specializing in physics-guided machine learning for vehicle systems, energy optimization, and fleet analytics. Lead developer of T3CO tool at NREL." />
-    <meta name="keywords" content="Harish Panneer Selvam, physics-guided ML, machine learning, vehicle systems, energy optimization, NREL, T3CO, fleet analytics, mechanical engineering, AI engineer, data science" />
+    <title>Harish Panneer Selvam · Physics-aware ML for vehicles, defense & energy</title>
+    <meta name="description" content="Harish Panneer Selvam builds physics-aware machine learning and open-source tools for vehicles, defense, and energy. Researcher III at the National Laboratory of the Rockies (formerly NREL), senior software engineer at Exergi Predictive, lead inventor on 2 patents, R&D 100 Award (team)." />
     <meta name="author" content="Harish Panneer Selvam" />
     <meta name="robots" content="index, follow" />
-    <meta name="language" content="English" />
-    <meta name="revisit-after" content="7 days" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://panne027.github.io/" />
-    <meta property="og:title" content="Harish Panneer Selvam - Physics-Guided ML Engineer & Researcher | NREL" />
-    <meta property="og:description" content="Harish Panneer Selvam is a mechanical engineering generalist who codes, specializing in physics-guided machine learning for vehicle systems, energy optimization, and fleet analytics. Lead developer of T3CO tool at NREL." />
-    <meta property="og:image" content="https://panne027.github.io/thumbnails/PXL_20240730_175801701.PORTRAIT~2.jpg" />
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1a2c" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://harish-panneerselvam.github.io/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://harish-panneerselvam.github.io/" />
+    <meta property="og:title" content="Harish Panneer Selvam · Physics-aware ML for vehicles, defense & energy" />
+    <meta property="og:description" content="Physics-aware ML and open-source tools for truck fleets, rail, tactical vehicles, and microgrids. NLR (formerly NREL) and Exergi Predictive." />
+    <meta property="og:image" content="https://harish-panneerselvam.github.io/img/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:site_name" content="Harish Panneer Selvam Portfolio" />
+    <meta property="og:image:alt" content="Portrait of Harish Panneer Selvam" />
+    <meta property="og:site_name" content="Harish Panneer Selvam" />
     <meta property="og:locale" content="en_US" />
-    
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://panne027.github.io/" />
-    <meta property="twitter:title" content="Harish Panneer Selvam - Physics-Guided ML Engineer & Researcher | NREL" />
-    <meta property="twitter:description" content="Harish Panneer Selvam is a mechanical engineering generalist who codes, specializing in physics-guided machine learning for vehicle systems, energy optimization, and fleet analytics." />
-    <meta property="twitter:image" content="https://panne027.github.io/thumbnails/PXL_20240730_175801701.PORTRAIT~2.jpg" />
-    
-    <!-- Additional SEO Meta Tags -->
-    <meta name="theme-color" content="#0f0f0f" />
-    <meta name="msapplication-TileColor" content="#0f0f0f" />
-    <link rel="canonical" href="https://panne027.github.io/" />
-    
-    <!-- Structured Data for Person -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Harish Panneer Selvam · Physics-aware ML for vehicles, defense & energy" />
+    <meta name="twitter:description" content="Physics-aware ML and open-source tools for truck fleets, rail, tactical vehicles, and microgrids." />
+    <meta name="twitter:image" content="https://harish-panneerselvam.github.io/img/og-image.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" />
+
+    <!-- Structured data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Harish Panneer Selvam",
-      "url": "https://panne027.github.io/",
-      "image": "https://panne027.github.io/thumbnails/PXL_20240730_175801701.PORTRAIT~2.jpg",
+      "url": "https://harish-panneerselvam.github.io/",
+      "image": "https://harish-panneerselvam.github.io/img/harish-portrait.jpg",
+      "jobTitle": "Researcher III, Data Science",
+      "worksFor": [
+        { "@type": "Organization", "name": "National Laboratory of the Rockies", "alternateName": "NREL", "url": "https://www.nrel.gov/" },
+        { "@type": "Organization", "name": "Exergi Predictive", "url": "https://exergipredictive.com/" }
+      ],
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "University of Minnesota Twin Cities" },
+        { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" }
+      ],
+      "award": ["NLR President's Award for Exceptional Performance (2026)", "R&D 100 Award, team (2026)"],
+      "knowsAbout": ["Physics-aware machine learning", "Vehicle energy modeling", "Digital twins", "Fleet analytics", "Total cost of ownership", "Tactical microgrids"],
       "sameAs": [
+        "https://github.com/harish-panneerselvam",
         "https://www.linkedin.com/in/harish-panneerselvam/",
-        "https://github.com/panne027",
+        "https://scholar.google.com/citations?user=DRfQkcUAAAAJ",
         "https://orcid.org/0000-0002-9452-8185",
         "https://www.researchgate.net/profile/Harish-Panneer-Selvam"
-      ],
-      "jobTitle": "Researcher - Data Science",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "National Renewable Energy Laboratory (NREL)",
-        "url": "https://www.nrel.gov/"
-      },
-      "alumniOf": {
-        "@type": "Organization",
-        "name": "University of Minnesota Twin Cities"
-      },
-      "knowsAbout": [
-        "Physics-guided Machine Learning",
-        "Vehicle Energy & Emissions Modeling",
-        "Fleet Analytics",
-        "Data Science",
-        "Mechanical Engineering",
-        "Energy Optimization"
-      ],
-      "description": "Harish Panneer Selvam is a mechanical engineering generalist who codes, specializing in physics-guided machine learning for vehicle systems, energy optimization, and fleet analytics. Lead developer of T3CO tool at NREL."
+      ]
     }
     </script>
-    
-    <!-- Structured Data for WebSite -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Harish Panneer Selvam Portfolio",
-      "url": "https://panne027.github.io/",
-      "description": "Portfolio of Harish Panneer Selvam - Physics-guided ML engineer and researcher specializing in vehicle systems, energy optimization, and fleet analytics.",
-      "author": {
-        "@type": "Person",
-        "name": "Harish Panneer Selvam"
-      },
-      "publisher": {
-        "@type": "Person",
-        "name": "Harish Panneer Selvam"
-      }
-    }
-    </script>
-    
-    <script type="text/javascript">
-      // Single Page Apps for GitHub Pages
-      // MIT License
-      // https://github.com/rafgraph/spa-github-pages
-      // This script checks to see if a redirect is present in the query string,
-      // converts it back into the correct url and adds it to the
-      // browser's history using window.history.replaceState(...),
-      // which won't cause the browser to attempt to load the new url.
-      // When the single page app is loaded further down in this file,
-      // it takes the browser's current url and converts the path and query
-      // string into just a query string, and then redirects the browser
-      // to the new url with only a query string and hash fragment.
-      var pathSegmentsToKeep = 0;
 
+    <script type="text/javascript">
+      // Single Page Apps for GitHub Pages (MIT) https://github.com/rafgraph/spa-github-pages
       var l = window.location;
       if (l.search[1] === '/' ) {
-        var decoded = l.search.slice(1).split('&').map(function(s) { 
+        var decoded = l.search.slice(1).split('&').map(function(s) {
           return s.replace(/~and~/g, '&')
         }).join('?');
-        window.history.replaceState(null, null,
-            l.pathname.slice(0, -1) + decoded + l.hash
-        );
+        window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding:24px;font-family:sans-serif">Harish Panneer Selvam: physics-aware ML for vehicles, defense &amp; energy.
+      <a href="mailto:harishpanselvam@gmail.com">harishpanselvam@gmail.com</a> ·
+      <a href="/Harish_Panneer_Selvam_Resume.pdf">Résumé (PDF)</a></p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
