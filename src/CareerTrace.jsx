@@ -25,9 +25,9 @@ export const MILESTONES = [
     { year: 2021.65, label: "Ford · Exergi", row: 0 },
     { year: 2022.5, label: "Launch MN grant", row: 1 },
     { year: 2023.5, label: "Joins NREL", row: 0 },
-    { year: 2024.5, label: "T3CO open-sourced", row: 1 },
+    { year: 2024.35, label: "T3CO released", row: 1 },
     { year: 2025.6, label: "Researcher III", row: 0 },
-    { year: 2026.4, label: "Patent · R&D 100", row: 1 },
+    { year: 2026.4, label: "R&D 100 Award", row: 1 },
 ];
 
 const x = (year) => ((year - X0) / (X1 - X0)) * W;
