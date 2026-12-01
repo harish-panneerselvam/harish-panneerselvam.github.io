@@ -465,6 +465,7 @@ strong { font-weight: 600; }
 .case-related { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule-strong); }
 .case-related li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); font-size: 15.5px; }
 .case-related a { color: var(--link); text-decoration: none; font-weight: 600; }
+.case-related__name { color: var(--ink); font-weight: 600; }
 @media (max-width: 560px) { .case-related li { grid-template-columns: 1fr; gap: 4px; } }
 .case-foot { padding-block: 64px 80px; }
 
@@ -518,7 +519,7 @@ strong { font-weight: 600; }
 
         /* Case study: text steps scroll on the left, the figure pins on the right and swaps per step */
         .story {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: repeat(4, auto); column-gap: 48px; row-gap: 0;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: repeat(var(--steps, 4), auto); column-gap: 48px; row-gap: 0;
             view-timeline: --case block;
         }
         .story__step { display: contents; }
