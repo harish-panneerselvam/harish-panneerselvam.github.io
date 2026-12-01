@@ -1,122 +1,16 @@
-// Authors, venues, and DOIs verified against Crossref / arXiv (Nov 2026).
+// Derived from resume.json. Edit that file, not this one.
+// Authors, venues, and DOIs were verified against Crossref / arXiv (Nov 2026).
 // type: patent | journal | report | preprint | thesis
+import resume from "./resume.js";
 
-export const publications = [
-    {
-        type: "patent",
-        year: "2026",
-        title: "Machine learning based generation and use of synthetic drive cycles",
-        authors: "H. Panneer Selvam (lead inventor)",
-        venue: "US Patent 12,607,468 (granted)",
-        links: [{ label: "Google Patents", href: "https://patents.google.com/patent/US20250244132A1" }],
-    },
-    {
-        type: "patent",
-        year: "2025",
-        title: "Machine learning-based energy use prediction",
-        authors: "H. Panneer Selvam (lead inventor)",
-        venue: "US Patent Application 18/539,710 (published)",
-        links: [{ label: "Google Patents", href: "https://patents.google.com/patent/US20250198775A1" }],
-    },
-    {
-        type: "journal",
-        year: "2026",
-        title: "Importance of duty cycle variability in estimating total cost of ownership for vocational battery electric and fuel cell vehicles",
-        authors: "A. Birky, H. Panneer Selvam, C. Sigler, K. Carow, E. Miller, W. Ortmann, M. Tascillo",
-        venue: "SAE Int. J. Sustainable Transportation, Energy, Environment, & Policy 7(2)",
-        links: [{ label: "DOI", href: "https://doi.org/10.4271/13-07-02-0007" }],
-    },
-    {
-        type: "preprint",
-        year: "2026",
-        title: "Quantifying opportunity costs in total cost of ownership: impact on commercial vehicle technology evaluation",
-        authors: "H. Panneer Selvam, A. Birky",
-        venue: "Under revision, Journal of Cleaner Production",
-        links: [{ label: "SSRN", href: "https://doi.org/10.2139/ssrn.5853959" }],
-    },
-    {
-        type: "report",
-        year: "2026",
-        title: "Cold weather impacts on electric school bus performance in Aurora, CO",
-        authors: "",
-        venue: "NLR Fact Sheet",
-        links: [],
-    },
-    {
-        type: "preprint",
-        year: "2025",
-        title: "Physics-based machine learning framework for predicting NOx emissions from compression ignition engines using on-board diagnostics data",
-        authors: "H. Panneer Selvam, B. Jayaprakash, Y. Li, S. Shekhar, W. F. Northrop",
-        venue: "arXiv:2503.05648",
-        links: [{ label: "arXiv", href: "https://arxiv.org/abs/2503.05648" }],
-    },
-    {
-        type: "report",
-        year: "2024",
-        title: "TCO analysis approach and regional analysis of dWPT for Class 8 tractors",
-        authors: "A. Meintz, A. Birky, C. Sigler, H. Panneer Selvam, P. Alexeenko, E. Miller",
-        venue: "NREL Technical Report",
-        links: [{ label: "DOI", href: "https://doi.org/10.2172/2406868" }],
-    },
-    {
-        type: "preprint",
-        year: "2023",
-        title: "A survey on solving and discovering differential equations using deep neural networks",
-        authors: "H. Jung, J. Gupta, B. Jayaprakash, M. Eagon, H. Panneer Selvam, C. Molnar, W. Northrop, S. Shekhar",
-        venue: "arXiv:2304.13807",
-        links: [{ label: "arXiv", href: "https://arxiv.org/abs/2304.13807" }],
-    },
-    {
-        type: "journal",
-        year: "2022",
-        title: "Neural network-based electric vehicle range prediction for smart charging optimization",
-        authors: "M. Eagon, D. Kindem, H. Panneer Selvam, W. Northrop",
-        venue: "J. Dynamic Systems, Measurement, and Control 144(1):011110",
-        links: [{ label: "DOI", href: "https://doi.org/10.1115/1.4053306" }],
-    },
-    {
-        type: "journal",
-        year: "2021",
-        title: "Prediction of NOx emissions from compression ignition engines using ensemble learning-based models with physical interpretability",
-        authors: "H. Panneer Selvam, S. Shekhar, W. Northrop",
-        venue: "SAE Technical Paper 2021-24-0082",
-        links: [{ label: "DOI", href: "https://doi.org/10.4271/2021-24-0082" }],
-    },
-    {
-        type: "thesis",
-        year: "2021",
-        title: "Physics-based artificial intelligence models for vehicle emissions prediction",
-        authors: "H. Panneer Selvam",
-        venue: "M.S. Thesis, University of Minnesota",
-        links: [{ label: "UMN Conservancy", href: "https://conservancy.umn.edu/items/8f031d4d-59e6-4ef6-a6b3-ecde3eb591fb" }],
-    },
-    {
-        type: "preprint",
-        year: "2020",
-        title: "Vehicle emissions prediction with physics-aware AI models: preliminary results",
-        authors: "H. Panneer Selvam, Y. Li, P. Wang, W. F. Northrop, S. Shekhar",
-        venue: "AAAI Fall Symposium: Physics-Guided AI",
-        links: [{ label: "arXiv", href: "https://arxiv.org/abs/2105.00375" }],
-    },
-];
+export const publications = resume.publications.map((p) => ({
+    type: p["x-type"],
+    year: p.releaseDate,
+    title: p.name,
+    authors: p["x-authors"],
+    venue: p.publisher,
+    links: p["x-links"],
+    onResume: p["x-onResume"],
+}));
 
-export const press = [
-    {
-        title: "NREL’s commercial EV cost-of-ownership tool is best-in-class, and free",
-        source: "NREL News",
-        year: "2024",
-        href: "https://www.nrel.gov/news/detail/program/2024/nrels-commercial-electric-vehicle-cost-of-ownership-tool-is-best-in-class-and-free",
-    },
-    {
-        title: "NREL’s free analysis tool helps fleets calculate TCO for EVs",
-        source: "Charged EVs",
-        year: "2024",
-        href: "https://chargedevs.com/newswire/nrels-free-analysis-tool-helps-fleets-calculate-tco-for-evs/",
-    },
-    {
-        title: "Through the goggles of a graduate: Harish Panneer Selvam",
-        source: "T5E, IIT Madras",
-        year: "",
-        href: "https://www.t5eiitm.org/through-the-goggles-of-a-graduate-harish-panneer-selvam/",
-    },
-];
+export const press = resume.meta["x-site"].press;

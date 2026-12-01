@@ -16,12 +16,23 @@ const NAV = [
     { id: "papers", label: "Papers" },
     { id: "contact", label: "Contact" },
 ];
-// "top" and "toolbox" are observed too, so the highlight clears over sections without a nav link.
-const SECTION_IDS = ["top", ...NAV.map((n) => n.id), "toolbox"];
+// Every section is a sheet of the drawing. The corner stamp shows the one in view.
+const SHEETS = [
+    { id: "top", label: "Cover" },
+    { id: "career", label: "Fig. 1 · Career" },
+    { id: "work", label: "Selected work" },
+    { id: "software", label: "Open source" },
+    { id: "experience", label: "Experience" },
+    { id: "papers", label: "Papers" },
+    { id: "toolbox", label: "Toolbox" },
+    { id: "contact", label: "Contact" },
+];
+// Sections without a nav link are observed too, so the highlight clears over them.
+const SECTION_IDS = SHEETS.map((s) => s.id);
 
 /* ---------- hooks ---------- */
 
-function useTheme() {
+export function useTheme() {
     const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || null);
     const systemDark = () => window.matchMedia?.("(prefers-color-scheme: dark)").matches;
     const effective = theme || (systemDark() ? "dark" : "light");
@@ -89,6 +100,17 @@ function Authors({ text }) {
 
 /* ---------- sections ---------- */
 
+function SheetStamp({ active }) {
+    const i = Math.max(0, SHEETS.findIndex((s) => s.id === active));
+    const pad = (n) => String(n).padStart(2, "0");
+    return (
+        <span className="sheetstamp mono" aria-hidden="true">
+            <span className="sheetstamp__n">Sheet {pad(i + 1)}/{pad(SHEETS.length)}</span>
+            <span className="sheetstamp__t">{SHEETS[i].label}</span>
+        </span>
+    );
+}
+
 function Nav() {
     const [theme, toggleTheme] = useTheme();
     const [open, setOpen] = useState(false);
@@ -101,6 +123,7 @@ function Nav() {
                     <span className="stamp mono">HPS</span>
                     <span className="nav__name">Harish Panneer Selvam</span>
                 </a>
+                <SheetStamp active={active} />
                 <ul className={`nav__links ${open ? "is-open" : ""}`}>
                     {NAV.map((n) => (
                         <li key={n.id}>
@@ -132,8 +155,8 @@ function Hero() {
                         Harish<br />Panneer Selvam
                     </h1>
                     <p className="hero__lede">
-                        I build machine learning that <em>respects physics</em>, and ship it to truck fleets, rail networks,
-                        tactical vehicles, and microgrids.
+                        I turn vehicle time-series data into machine learning that <em>respects physics</em>, and ship it to
+                        truck fleets, rail networks, tactical vehicles, and microgrids.
                     </p>
                     <ul className="hero__now">
                         {profile.now.map((n) => (
@@ -175,7 +198,6 @@ function Hero() {
                         </div>
                     ))}
                 </dl>
-                <div className="reveal"><CareerTrace /></div>
             </div>
         </section>
     );
@@ -199,6 +221,7 @@ function Work() {
                             <dt className="mono">Result</dt><dd className="case__result">{w.result}</dd>
                         </dl>
                         <ul className="tags">{w.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                        {w.slug && <a className="case__more" href={`${BASE}work/${w.slug}/`}>Read the case study →</a>}
                     </article>
                 ))}
             </div>
@@ -393,7 +416,7 @@ function TitleBlock() {
         ["Drawn by", profile.shortName],
         ["Checked by", "Conservation of energy"],
         ["Scale", "1 : 1"],
-        ["Sheet", "1 of 1"],
+        ["Sheets", String(SHEETS.length)],
         ["Rev", "2026.11"],
     ];
     return (
@@ -416,6 +439,7 @@ export default function App() {
             <Nav />
             <main>
                 <Hero />
+                <section id="career" className="wrap"><CareerTrace /></section>
                 <Work />
                 <Software />
                 <Experience />

@@ -228,10 +228,11 @@ strong { font-weight: 600; }
 @media (max-width: 960px) { .specs { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 520px) { .specs { grid-template-columns: repeat(2, 1fr); } }
 
-/* Career trace */
-.trace { margin: 56px 0 0; }
+/* Career trace (Fig. 1) */
+.playback { padding-top: 56px; }
+.trace { margin: 0; }
 .trace__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.trace__svg { display: block; width: 100%; min-width: 880px; height: auto; overflow: visible; }
+.trace__svg { display: block; width: 100%; min-width: 720px; height: auto; overflow: visible; }
 .trace__grid { stroke: var(--rule); stroke-dasharray: 2 4; }
 .trace__tick, .trace__axis { stroke: var(--rule-strong); }
 .trace__year { font: 12px var(--mono); fill: var(--ink-3); }
@@ -241,7 +242,38 @@ strong { font-weight: 600; }
 .trace__dot { fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
 .trace__label { font: 500 13px var(--sans); fill: var(--ink); }
 .trace__label-year { font: 11px var(--mono); fill: var(--accent); letter-spacing: .05em; }
-.trace__mark { opacity: 0; animation: fade .5s ease forwards; }
+.trace__mark { opacity: 0; animation: fade .5s ease var(--d, 0s) forwards; }
+.trace__ch { font: 11px var(--mono); fill: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; }
+.trace__shift { stroke: var(--rule-strong); stroke-width: 1; }
+.trace__gear { font: 11px var(--mono); fill: var(--ink-3); }
+.trace__lane-off { stroke: var(--rule-strong); stroke-width: 1; }
+.trace__lane-on { fill: none; stroke: var(--link); stroke-width: 1.5; }
+.trace__lane-fill { fill: var(--link); fill-opacity: .12; }
+.trace__lane-label { font: 500 12px var(--sans); fill: var(--ink); }
+.trace__unit { font: 10.5px var(--mono); fill: var(--ink-3); }
+.trace__dot--patent { stroke-width: 2.5; fill: var(--accent); }
+.trace__org { fill: var(--ink); fill-opacity: .07; stroke: var(--ink); stroke-opacity: .55; }
+.trace__org--now { stroke-dasharray: none; fill-opacity: .1; }
+.trace__org-label { font: 500 11.5px var(--sans); fill: var(--ink); }
+.trace__promo { stroke: var(--accent); stroke-width: 2; }
+
+/* Evidence for each chapter. Static pages list all five; scroll mode shows the one under the playhead. */
+.evidence { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.evidence__card { background: var(--card); padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.evidence__when { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.evidence__org-block { padding-top: 12px; margin-top: 10px; border-top: 1px solid var(--rule); }
+.evidence__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.15; }
+.evidence__org { margin: 0; font-size: 13.5px; color: var(--ink-3); }
+.evidence__stat { margin: 8px 0 2px; font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+.evidence__stat span { display: block; font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--ink); }
+.evidence__facts { margin: 6px 0 0; padding-left: 16px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.evidence__facts li::marker { color: var(--accent); }
+
+/* Playback parts only show when scroll-driven animation is on (see below). */
+.trace__future, .trace__head, .playback__readout { display: none; }
+.trace__future { fill: var(--paper); fill-opacity: .86; }
+.trace__head line { stroke: var(--accent); stroke-width: 1.5; }
+.trace__head path { fill: var(--accent); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes fade { to { opacity: 1; } }
 
@@ -379,6 +411,158 @@ strong { font-weight: 600; }
     .titleblock__grid { grid-template-columns: repeat(2, 1fr); }
     .titleblock__grid > div:first-child { grid-column: 1 / -1; }
 }
+
+/* Sheet stamp in the nav: which sheet of the drawing is in view */
+.sheetstamp {
+    display: flex; align-items: baseline; gap: 10px; padding-left: 16px; border-left: 1px solid var(--rule);
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap;
+}
+.sheetstamp__n { color: var(--accent); }
+@media (max-width: 1080px) { .sheetstamp { display: none; } }
+
+/* =========================================================
+   Case-study pages (/work/<slug>/)
+   ========================================================= */
+.case__more { align-self: flex-start; font: 500 14px var(--sans); color: var(--link); text-decoration: none; border-bottom: 1.5px solid currentColor; }
+.case__more:hover { color: var(--accent); }
+.case-hero { padding-block: clamp(40px, 6vw, 72px) 8px; display: grid; gap: 22px; }
+.case-hero__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 7.4vw, 96px); line-height: .95; letter-spacing: -0.015em; text-wrap: balance; }
+.case-hero__title em { color: var(--accent); }
+.case-hero__lede { margin: 0; max-width: 60ch; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--ink-2); }
+.spec-block { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; margin: 12px 0 0; border: 1.5px solid var(--rule-strong); background: var(--rule); }
+.spec-block > div { background: var(--card); padding: 12px 14px; }
+.spec-block dt { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.spec-block dd { margin: 4px 0 0; font-size: 15px; }
+.spec-block > div:last-child dd { color: var(--accent); font-weight: 600; }
+.case-section { padding-top: clamp(56px, 8vw, 96px); }
+.case-section__title { margin: 0 0 28px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4.4vw, 48px); line-height: 1; }
+.case-section__title .mono { font-size: 14px; color: var(--accent); margin-right: 14px; vertical-align: middle; }
+.story { display: grid; gap: 48px; }
+.story__step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: center; }
+.story__text { display: grid; gap: 8px; }
+.story__n { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.story__text h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.05; }
+.story__text p { margin: 0; color: var(--ink-2); max-width: 46ch; }
+.story__fig { margin: 0; padding: 18px 18px 14px; background: var(--card); border: 1px solid var(--rule-strong); }
+.story__fig svg { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .story__step { grid-template-columns: 1fr; gap: 16px; } }
+.fig__lab { font: 10px var(--mono); fill: var(--ink-3); letter-spacing: .1em; }
+.fig__cell { fill: var(--link); fill-opacity: .55; }
+.fig__hex { font: 13px var(--mono); fill: var(--ink); }
+.fig__hex--dim { font-size: 11px; fill: var(--ink-3); }
+.fig__arrow { stroke: var(--accent); stroke-width: 1.5; }
+.fig__sig { font: 500 12.5px var(--sans); fill: var(--ink); }
+.fig__seg--idle { fill: var(--rule); }
+.fig__seg--urban { fill: var(--link); fill-opacity: .14; }
+.fig__seg--highway { fill: var(--accent); fill-opacity: .1; }
+.fig__trace { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.fig__axis { stroke: var(--rule-strong); }
+.fig__bar { fill: var(--accent); }
+.fig__bar--before { fill: var(--ink-3); fill-opacity: .45; }
+.fig__big { font: 28px var(--serif); fill: var(--accent); }
+.case-results { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
+@media (max-width: 760px) { .case-results { grid-template-columns: repeat(2, 1fr); } }
+.case-related { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule-strong); }
+.case-related li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); font-size: 15.5px; }
+.case-related a { color: var(--link); text-decoration: none; font-weight: 600; }
+@media (max-width: 560px) { .case-related li { grid-template-columns: 1fr; gap: 4px; } }
+.case-foot { padding-block: 64px 80px; }
+
+/* =========================================================
+   Scroll-driven motion (CSS only). Browsers without
+   animation-timeline, narrow or short screens, and reduced
+   motion all get the static drawing above.
+   ========================================================= */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* Progress ruler under the nav */
+        .nav::after {
+            content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+            background: var(--accent); transform-origin: left; transform: scaleX(0);
+            animation: grow linear both; animation-timeline: scroll(root);
+        }
+
+        /* Section rules draw in like dimension lines, with extension ticks */
+        .section-head { position: relative; border-bottom-color: transparent; }
+        .section-head::after {
+            content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 9px;
+            border-inline: 1px solid var(--rule-strong);
+            background: linear-gradient(var(--rule-strong), var(--rule-strong)) center / 100% 1px no-repeat;
+            transform-origin: left; transform: scaleX(0);
+            animation: grow linear both; animation-timeline: view(); animation-range: entry 20% cover 40%;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 640px) {
+        /* Fig. 1 pins and the playhead scrubs through the career */
+        .playback {
+            height: 290vh;
+            /* pin roughly centred; the timeline starts exactly when the pin does */
+            --pin: max(72px, calc(50vh - 290px));
+            view-timeline-name: --trace; view-timeline-axis: block; view-timeline-inset: var(--pin) 0px;
+        }
+        .playback__stick { position: sticky; top: var(--pin); background: var(--paper); }
+        .trace__line { animation: none; stroke-dashoffset: 0; }
+        .trace__area { animation: none; opacity: 1; }
+
+        .trace__future, .trace__head { display: inline; }
+        .trace__future, .trace__head {
+            animation: head linear both;
+            animation-timeline: --trace; animation-range: contain 4% contain 92%;
+        }
+        .trace__mark {
+            animation: fade linear both;
+            animation-timeline: --trace;
+            animation-range: contain calc(var(--at) - 1%) contain calc(var(--at) + 1.5%);
+        }
+
+        /* Case study: text steps scroll on the left, the figure pins on the right and swaps per step */
+        .story {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: repeat(4, auto); column-gap: 48px; row-gap: 0;
+            view-timeline: --case block;
+        }
+        .story__step { display: contents; }
+        .story__text { grid-column: 1; min-height: 85vh; align-content: center; }
+        .story__fig {
+            grid-column: 2; grid-row: 1 / -1; align-self: start; position: sticky; top: max(90px, calc(50vh - 200px));
+            opacity: 0; animation: card-mid linear none; animation-timeline: --case; animation-range: contain var(--a) contain var(--b);
+        }
+        .story__step.is-first .story__fig { animation-name: card-first; animation-fill-mode: backwards; }
+        .story__step.is-last .story__fig { animation-name: card-last; animation-fill-mode: forwards; }
+
+        .playback__body { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 28px; align-items: start; }
+        .evidence { display: grid; grid-template-columns: 1fr; margin: 0; background: none; border: 0; }
+        .evidence__card {
+            grid-area: 1 / 1; border: 1px solid var(--rule-strong); box-shadow: var(--shadow); opacity: 0;
+            animation: card-mid linear none; animation-timeline: --trace; animation-range: contain var(--a) contain var(--b);
+        }
+        .evidence__card.is-first { animation-name: card-first; animation-fill-mode: backwards; }
+        .evidence__card.is-last { animation-name: card-last; animation-fill-mode: forwards; }
+
+        .playback__readout {
+            display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px;
+            margin: 0 0 14px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3);
+        }
+        .pb__rec { color: var(--accent); }
+        .pb__hint { margin-left: auto; }
+        .pb__stack { display: inline-grid; }
+        .pb__stack:nth-of-type(2) { color: var(--ink); font-size: 14px; min-width: 4ch; }
+        .pb__stack:nth-of-type(3) { color: var(--ink-2); }
+        .pb__stack > span {
+            grid-area: 1 / 1; opacity: 0;
+            animation: show linear none;
+            animation-timeline: --trace; animation-range: contain var(--a) contain var(--b);
+        }
+        .pb__stack > span.is-first { animation-fill-mode: backwards; }
+        .pb__stack > span.is-last { animation-fill-mode: forwards; }
+    }
+}
+@keyframes grow { to { transform: scaleX(1); } }
+@keyframes head { from { transform: translateX(0); } to { transform: translateX(var(--w, 1200px)); } }
+@keyframes show { from, to { opacity: 1; } }
+@keyframes card-mid { 0% { opacity: 0; transform: translateY(10px); } 5%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes card-first { 0%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes card-last { 0% { opacity: 0; transform: translateY(10px); } 5%, 100% { opacity: 1; transform: none; } }
 
 /* =========================================================
    Reduced motion
