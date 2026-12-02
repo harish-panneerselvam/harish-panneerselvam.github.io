@@ -310,22 +310,24 @@ function Experience() {
 const PUB_FILTERS = [
     { id: "all", label: "All" },
     { id: "patent", label: "Patents" },
-    { id: "journal", label: "Journal & SAE" },
-    { id: "report", label: "Reports" },
-    { id: "preprint", label: "Preprints" },
-    { id: "thesis", label: "Thesis" },
+    { id: "publication", label: "Publications" },
+    { id: "press", label: "Press" },
 ];
+
+// Patents and press are their own groups; journal, report, preprint and thesis are publications.
+const pubGroup = (type) => (type === "patent" || type === "press" ? type : "publication");
+const records = [...publications, ...press];
 
 function Papers() {
     const [filter, setFilter] = useState("all");
-    const shown = publications.filter((p) => filter === "all" || p.type === filter);
+    const shown = records.filter((p) => filter === "all" || pubGroup(p.type) === filter);
 
     return (
         <section id="papers" className="section wrap">
-            <SectionHead num="04" title="Patents & publications" note={`${publications.length} entries`} />
-            <div className="filters reveal" role="group" aria-label="Filter publications">
+            <SectionHead num="04" title="Patents & publications" note={`${records.length} entries`} />
+            <div className="filters reveal" role="group" aria-label="Filter patents, publications and press">
                 {PUB_FILTERS.map((f) => {
-                    const n = f.id === "all" ? publications.length : publications.filter((p) => p.type === f.id).length;
+                    const n = f.id === "all" ? records.length : records.filter((p) => pubGroup(p.type) === f.id).length;
                     return (
                         <button key={f.id} className={`chip ${filter === f.id ? "is-on" : ""}`} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
                             {f.label} <span className="mono">{n}</span>
@@ -336,12 +338,12 @@ function Papers() {
             <ol className="refs">
                 {shown.map((p) => (
                     <li className="ref" key={p.title}>
-                        <span className="ref__num mono">[{publications.indexOf(p) + 1}]</span>
+                        <span className="ref__num mono">[{records.indexOf(p) + 1}]</span>
                         <div>
                             <p className="ref__title">{p.title}</p>
                             <p className="ref__meta">
                                 {p.authors && <><Authors text={p.authors} />. </>}
-                                <em>{p.venue}</em>, {p.year}.
+                                <em>{p.venue}</em>{p.year && `, ${p.year}`}.
                             </p>
                             {p.links.length > 0 && (
                                 <p className="ref__links">{p.links.map((l) => <ExtLink key={l.href} href={l.href}>{l.label}</ExtLink>)}</p>
@@ -351,18 +353,6 @@ function Papers() {
                     </li>
                 ))}
             </ol>
-
-            <div className="press reveal">
-                <h3 className="subhead mono">In the press</h3>
-                <ul>
-                    {press.map((p) => (
-                        <li key={p.href}>
-                            <ExtLink href={p.href}>{p.title}</ExtLink>
-                            <span className="muted mono"> {p.source}{p.year && ` · ${p.year}`}</span>
-                        </li>
-                    ))}
-                </ul>
-            </div>
         </section>
     );
 }

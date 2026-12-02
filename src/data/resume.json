@@ -696,18 +696,21 @@
           "title": "NREL’s commercial EV cost-of-ownership tool is best-in-class, and free",
           "source": "NREL News",
           "year": "2024",
+          "x-type": "press",
           "href": "https://www.nrel.gov/news/detail/program/2024/nrels-commercial-electric-vehicle-cost-of-ownership-tool-is-best-in-class-and-free"
         },
         {
           "title": "NREL’s free analysis tool helps fleets calculate TCO for EVs",
           "source": "Charged EVs",
           "year": "2024",
+          "x-type": "press",
           "href": "https://chargedevs.com/newswire/nrels-free-analysis-tool-helps-fleets-calculate-tco-for-evs/"
         },
         {
           "title": "Through the goggles of a graduate: Harish Panneer Selvam",
           "source": "T5E, IIT Madras",
           "year": "",
+          "x-type": "press",
           "href": "https://www.t5eiitm.org/through-the-goggles-of-a-graduate-harish-panneer-selvam/"
         }
       ]

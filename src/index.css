@@ -375,11 +375,11 @@ strong { font-weight: 600; }
 .ref__links { margin: 6px 0 0; display: flex; gap: 16px; font-size: 14px; }
 .ref__type { align-self: start; font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; padding: 2px 7px; border: 1px solid var(--rule); color: var(--ink-3); }
 .type--patent { color: var(--accent); border-color: var(--accent); }
-@media (max-width: 600px) { .ref { grid-template-columns: 32px 1fr; } .ref__type { display: none; } }
-
-.press { margin-top: 44px; }
-.press ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15.5px; }
-.press .muted { font-size: 12px; }
+.type--press { color: var(--ink-2); border-style: dashed; border-color: var(--rule-strong); }
+@media (max-width: 600px) {
+    .ref { grid-template-columns: 32px 1fr; row-gap: 8px; }
+    .ref__type { grid-column: 2; justify-self: start; }
+}
 
 /* Toolbox as a bill of materials */
 .bom { border-top: 1px solid var(--rule-strong); }
