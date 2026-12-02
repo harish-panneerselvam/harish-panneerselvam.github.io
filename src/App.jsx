@@ -183,7 +183,7 @@ function Hero() {
                     </div>
                     <div className="portrait__callout mono" aria-hidden="true">
                         <span className="portrait__leader" />
-                        Mech. E by training<br />ML engineer by trade
+                        Chem E → Mech E by training<br />ML engineer by trade
                     </div>
                     <figcaption className="caption"><span className="mono">Fig. 0</span> The engineer. {profile.location}.</figcaption>
                 </figure>
