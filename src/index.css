@@ -572,7 +572,9 @@ strong { font-weight: 600; }
             box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax);
         }
         #career::before, .case-hero + .case-section::before {
-            content: ""; position: absolute; top: 0; left: -100vmax; right: -100vmax; height: 1px; background: var(--rule-strong);
+            /* border-image outset paints edge to edge without widening the page (a -100vmax inset did) */
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            border-image: linear-gradient(var(--rule-strong) 0 0) fill 0 // 0 100vmax;
         }
 
         /* 02 · Selected work: the cards scroll; the register beside them stays pinned and follows */
