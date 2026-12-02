@@ -10,19 +10,18 @@ const BASE = import.meta.env.BASE_URL;
 const RESUME_URL = `${BASE}${profile.resume}`;
 
 const NAV = [
+    { id: "experience", label: "Experience" },
     { id: "work", label: "Work" },
     { id: "software", label: "Software" },
-    { id: "experience", label: "Experience" },
     { id: "papers", label: "Papers" },
     { id: "contact", label: "Contact" },
 ];
 // Every section is a sheet of the drawing. The corner stamp shows the one in view.
 const SHEETS = [
     { id: "top", label: "Cover" },
-    { id: "career", label: "Fig. 1 · Career" },
+    { id: "experience", label: "Fig. 1 · Experience" },
     { id: "work", label: "Selected work" },
     { id: "software", label: "Open source" },
-    { id: "experience", label: "Experience" },
     { id: "papers", label: "Papers" },
     { id: "toolbox", label: "Toolbox" },
     { id: "contact", label: "Contact" },
@@ -289,53 +288,56 @@ function Software() {
     );
 }
 
+// Fig. 1 plays the career back; the full roles, education and recognition follow it in the same section.
 function Experience() {
     return (
-        <section id="experience" className="section wrap">
-            <SectionHead num="03" title="Experience" note="2019 → now" />
-            <ol className="timeline">
-                {experience.map((e, i) => (
-                    <li className="timeline__org reveal" key={e.org} style={{ "--i": i }}>
-                        <span className="timeline__sheet mono" aria-hidden="true">Sheet {i + 1} of {experience.length}</span>
-                        <div className="timeline__side">
-                            <p className="timeline__time mono">{e.roles[e.roles.length - 1].time.split("–")[0].trim()} –<br />{e.roles[0].time.split("–")[1].trim()}</p>
-                            <p className="timeline__loc mono">{e.location}</p>
-                        </div>
-                        <div className="timeline__main">
-                            <h3 className="timeline__name">{e.org} <span className="timeline__note">{e.orgNote}</span></h3>
-                            {e.roles.map((r) => (
-                                <div className="role" key={r.title}>
-                                    <p className="role__title"><span>{r.title}</span><span className="mono role__time">{r.time}</span></p>
-                                    <ul className="role__points">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                                </div>
-                            ))}
-                        </div>
-                    </li>
-                ))}
-            </ol>
+        <section id="experience" className="wrap">
+            <CareerTrace />
+            <div className="experience-detail">
+                <h3 className="subhead mono">Roles</h3>
+                <ol className="timeline">
+                    {experience.map((e) => (
+                        <li className="timeline__org reveal" key={e.org}>
+                            <div className="timeline__side">
+                                <p className="timeline__time mono">{e.roles[e.roles.length - 1].time.split("–")[0].trim()} –<br />{e.roles[0].time.split("–")[1].trim()}</p>
+                                <p className="timeline__loc mono">{e.location}</p>
+                            </div>
+                            <div className="timeline__main">
+                                <h3 className="timeline__name">{e.org} <span className="timeline__note">{e.orgNote}</span></h3>
+                                {e.roles.map((r) => (
+                                    <div className="role" key={r.title}>
+                                        <p className="role__title"><span>{r.title}</span><span className="mono role__time">{r.time}</span></p>
+                                        <ul className="role__points">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </li>
+                    ))}
+                </ol>
 
-            <div className="split">
-                <div className="reveal">
-                    <h3 className="subhead mono">Education</h3>
-                    <ul className="ledger">
-                        {education.map((ed) => (
-                            <li key={ed.school}>
-                                <span className="ledger__year mono">{ed.time}</span>
-                                <span><strong>{ed.degree}</strong>, {ed.school}<br /><span className="muted">{ed.detail}</span></span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <div className="reveal">
-                    <h3 className="subhead mono">Recognition</h3>
-                    <ul className="ledger">
-                        {awards.map((a) => (
-                            <li key={a.title}>
-                                <span className="ledger__year mono">{a.year || "·"}</span>
-                                <span><strong>{a.title}</strong><br /><span className="muted">{a.note}</span></span>
-                            </li>
-                        ))}
-                    </ul>
+                <div className="split">
+                    <div className="reveal">
+                        <h3 className="subhead mono">Education</h3>
+                        <ul className="ledger">
+                            {education.map((ed) => (
+                                <li key={ed.school}>
+                                    <span className="ledger__year mono">{ed.time}</span>
+                                    <span><strong>{ed.degree}</strong>, {ed.school}<br /><span className="muted">{ed.detail}</span></span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div className="reveal">
+                        <h3 className="subhead mono">Recognition</h3>
+                        <ul className="ledger">
+                            {awards.map((a) => (
+                                <li key={a.title}>
+                                    <span className="ledger__year mono">{a.year || "·"}</span>
+                                    <span><strong>{a.title}</strong><br /><span className="muted">{a.note}</span></span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -359,7 +361,7 @@ function Papers() {
 
     return (
         <section id="papers" className="section wrap">
-            <SectionHead num="04" title="Patents & publications" note={`${records.length} entries`} />
+            <SectionHead num="03" title="Patents & publications" note={`${records.length} entries`} />
             <div className="filters reveal" role="group" aria-label="Filter patents, publications and press">
                 {PUB_FILTERS.map((f) => {
                     const n = f.id === "all" ? records.length : records.filter((p) => pubGroup(p.type) === f.id).length;
@@ -395,7 +397,7 @@ function Papers() {
 function Toolbox() {
     return (
         <section id="toolbox" className="section wrap">
-            <SectionHead num="05" title="Toolbox" note="bill of materials" />
+            <SectionHead num="04" title="Toolbox" note="bill of materials" />
             <div className="bom reveal">
                 {skills.map((s, i) => (
                     <div className="bom__row" key={s.group}>
@@ -420,7 +422,7 @@ function Contact() {
     ];
     return (
         <section id="contact" className="section contact wrap">
-            <SectionHead num="06" title="Contact" />
+            <SectionHead num="05" title="Contact" />
             <div className="contact__body reveal">
                 <p className="contact__line">
                     Have a hard problem with <em>physics</em> in it?
@@ -464,10 +466,9 @@ export default function App() {
             <Nav />
             <main>
                 <Hero />
-                <section id="career" className="wrap"><CareerTrace /></section>
+                <Experience />
                 <Work />
                 <Software />
-                <Experience />
                 <Papers />
                 <Toolbox />
                 <Contact />
