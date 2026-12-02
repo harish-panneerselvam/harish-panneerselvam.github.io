@@ -22,6 +22,7 @@
     --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
     --maxw: 1180px;
+    --nav: 63px; /* height of the sticky nav; pinned stages sit below it */
     --gutter: clamp(16px, 4vw, 40px);
     color-scheme: light;
 }
@@ -469,6 +470,9 @@ strong { font-weight: 600; }
 @media (max-width: 560px) { .case-related li { grid-template-columns: 1fr; gap: 4px; } }
 .case-foot { padding-block: 64px 80px; }
 
+/* Parts that only exist in scroll mode (the pinned patterns below) */
+.register, .rack__hint, .rack__scale, .timeline__sheet { display: none; }
+
 /* =========================================================
    Scroll-driven motion (CSS only). Browsers without
    animation-timeline, narrow or short screens, and reduced
@@ -520,7 +524,8 @@ strong { font-weight: 600; }
         /* Case study: text steps scroll on the left, the figure pins on the right and swaps per step */
         .story {
             grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: repeat(var(--steps, 4), auto); column-gap: 48px; row-gap: 0;
-            view-timeline: --case block;
+            /* timeline measured against a band at mid-screen, so each figure swaps as its step text crosses the middle */
+            view-timeline: --case block; view-timeline-inset: 45% 45%;
         }
         .story__step { display: contents; }
         .story__text { grid-column: 1; min-height: 85vh; align-content: center; }
@@ -556,6 +561,97 @@ strong { font-weight: 600; }
         }
         .pb__stack > span.is-first { animation-fill-mode: backwards; }
         .pb__stack > span.is-last { animation-fill-mode: forwards; }
+
+        /* Cover sheet lifts: the hero holds back and fades while the next sheet slides over it */
+        .hero, .case-hero {
+            transform-origin: 50% 0;
+            animation: lift linear both; animation-timeline: scroll(root); animation-range: 0px 100vh;
+        }
+        #career, .case-hero + .case-section {
+            position: relative; z-index: 2; background: var(--paper);
+            box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax);
+        }
+        #career::before, .case-hero + .case-section::before {
+            content: ""; position: absolute; top: 0; left: -100vmax; right: -100vmax; height: 1px; background: var(--rule-strong);
+        }
+
+        /* 02 · Selected work: the cards scroll; the register beside them stays pinned and follows */
+        .worklist {
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px;
+            view-timeline: --work block; view-timeline-inset: 45% 45%;
+        }
+        .worklist .cases { grid-template-columns: 1fr; gap: 22vh; padding-block: 16vh 22vh; }
+        .worklist .case {
+            animation: focus linear both; animation-timeline: view(); animation-range: cover 10% cover 90%;
+        }
+        .register {
+            display: grid; gap: 18px; align-self: start; position: sticky; top: max(calc(var(--nav) + 24px), calc(50vh - 220px));
+            margin-top: 16vh; padding: 16px 20px 22px;
+            background: var(--card); border: 1px solid var(--rule-strong); box-shadow: var(--shadow);
+        }
+        .register__head {
+            display: flex; justify-content: space-between; margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong);
+            font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+        }
+        .register__rows { --row: 36px; position: relative; list-style: none; margin: 0; padding: 0; }
+        .register__rows > li:not(.register__cursor) {
+            display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; height: var(--row);
+            border-bottom: 1px dashed var(--rule); font-size: 12px; color: var(--ink);
+            opacity: .4; animation: row-on linear both; animation-timeline: --work; animation-range: contain var(--a) contain var(--b);
+        }
+        .register__rows > li > span:first-child { color: var(--accent); }
+        .register__rows > li > span:last-child { font: 500 14.5px var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .register__rows > li.is-first { animation-name: row-on-first; }
+        .register__rows > li.is-last { animation-name: row-on-last; }
+        .register__cursor {
+            position: absolute; left: -21px; top: 0; width: 4px; height: var(--row); background: var(--accent);
+            animation: cursor linear both; animation-timeline: --work;
+            animation-range: contain calc(50% / var(--n)) contain calc(100% - 50% / var(--n));
+        }
+        .register__results { display: grid; padding-top: 4px; }
+        .register__results > p {
+            grid-area: 1 / 1; margin: 0; font: 400 27px/1.15 var(--serif); color: var(--ink); text-wrap: balance;
+            opacity: 0; animation: card-mid linear none; animation-timeline: --work; animation-range: contain var(--a) contain var(--b);
+        }
+        .register__results > p.is-first { animation-name: card-first; animation-fill-mode: backwards; }
+        .register__results > p.is-last { animation-name: card-last; animation-fill-mode: forwards; }
+        .register__results span { display: block; margin-bottom: 8px; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+
+        /* 03 · Open source: the sheet pins and scrolling slides the rack of tools sideways */
+        .rack { height: 260vh; view-timeline: --rack block; }
+        .rack__stage { position: sticky; top: var(--nav); height: calc(100vh - var(--nav)); display: grid; align-content: center; }
+        .rack__hint {
+            display: flex; justify-content: space-between; margin: -12px 0 14px;
+            font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+        }
+        .rack__hint span:first-child { color: var(--accent); }
+        .rack__window { overflow: hidden; container-type: inline-size; padding-block: 4px 18px; }
+        .rack .oss {
+            display: flex; gap: 16px; width: max-content; border: 0;
+            animation: slide linear both; animation-timeline: --rack; animation-range: contain 10% contain 90%;
+        }
+        .rack .oss__item { width: 340px; background: var(--card); border: 1px solid var(--rule-strong); box-shadow: var(--shadow); }
+        .rack__scale {
+            display: block; position: relative; height: 9px; border-inline: 1px solid var(--rule-strong);
+            background: linear-gradient(var(--rule-strong), var(--rule-strong)) center / 100% 1px no-repeat;
+        }
+        .rack__scale::after {
+            content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 3px; background: var(--accent);
+            transform-origin: left; transform: scaleX(0);
+            animation: grow linear both; animation-timeline: --rack; animation-range: contain 10% contain 90%;
+        }
+
+        /* 05 · Experience: one sheet per organisation; each sticks and the next slides up over it */
+        .timeline { display: grid; gap: 20vh; padding-bottom: 14vh; }
+        .timeline__org, .timeline__org:first-child {
+            /* equal-height sheets, so each one fully covers the one under it */
+            position: sticky; top: calc(var(--nav) + 20px + var(--i) * 16px); min-height: min(620px, calc(100vh - var(--nav) - 110px));
+            padding: 30px 28px 44px; background: var(--card); border: 1px solid var(--rule-strong); box-shadow: var(--shadow);
+        }
+        .timeline__sheet {
+            display: block; position: absolute; bottom: 0; right: 0; padding: 6px 14px; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
+            font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+        }
     }
 }
 @keyframes grow { to { transform: scaleX(1); } }
@@ -564,6 +660,13 @@ strong { font-weight: 600; }
 @keyframes card-mid { 0% { opacity: 0; transform: translateY(10px); } 5%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes card-first { 0%, 95% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes card-last { 0% { opacity: 0; transform: translateY(10px); } 5%, 100% { opacity: 1; transform: none; } }
+@keyframes lift { to { transform: translateY(45vh) scale(.94); opacity: .2; } }
+@keyframes focus { 0%, 100% { opacity: .35; } 30%, 70% { opacity: 1; } }
+@keyframes row-on { 0%, 100% { opacity: .4; } 8%, 92% { opacity: 1; } }
+@keyframes row-on-first { 0%, 92% { opacity: 1; } 100% { opacity: .4; } }
+@keyframes row-on-last { 0% { opacity: .4; } 8%, 100% { opacity: 1; } }
+@keyframes cursor { from { transform: translateY(0); } to { transform: translateY(calc((var(--n) - 1) * var(--row))); } }
+@keyframes slide { to { transform: translateX(calc(-100% + 100cqw)); } }
 
 /* =========================================================
    Reduced motion

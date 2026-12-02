@@ -98,6 +98,10 @@ function Authors({ text }) {
     return <>{before}<strong>{me}</strong>{after}</>;
 }
 
+/** Scroll mode: item i of n is shown for its share of the section's scroll timeline. */
+const range = (i, n) => ({ "--a": `${(i * 100) / n}%`, "--b": `${((i + 1) * 100) / n}%`, "--i": i });
+const step = (i, n) => (i === 0 ? "is-first" : i === n - 1 ? "is-last" : undefined);
+
 /* ---------- sections ---------- */
 
 function SheetStamp({ active }) {
@@ -207,23 +211,44 @@ function Work() {
     return (
         <section id="work" className="section wrap">
             <SectionHead num="01" title="Selected work" note={`${work.length} case studies`} />
-            <div className="cases">
-                {work.map((w, i) => (
-                    <article className="case reveal" key={w.title}>
-                        <p className="case__meta mono">
-                            <span>Case {String(i + 1).padStart(2, "0")}</span>
-                            <span>{w.client}</span>
-                            <span>{w.org}</span>
-                        </p>
-                        <h3 className="case__title">{w.title}</h3>
-                        <dl className="case__body">
-                            <dt className="mono">Built</dt><dd>{w.built}</dd>
-                            <dt className="mono">Result</dt><dd className="case__result">{w.result}</dd>
-                        </dl>
-                        <ul className="tags">{w.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                        {w.slug && <a className="case__more" href={`${BASE}work/${w.slug}/`}>Read the case study →</a>}
-                    </article>
-                ))}
+            {/* In scroll mode the cards scroll on the left while the register on the right stays pinned and follows them. */}
+            <div className="worklist" style={{ "--n": work.length }}>
+                <div className="cases">
+                    {work.map((w, i) => (
+                        <article className="case reveal" key={w.title}>
+                            <p className="case__meta mono">
+                                <span>Case {String(i + 1).padStart(2, "0")}</span>
+                                <span>{w.client}</span>
+                                <span>{w.org}</span>
+                            </p>
+                            <h3 className="case__title">{w.title}</h3>
+                            <dl className="case__body">
+                                <dt className="mono">Built</dt><dd>{w.built}</dd>
+                                <dt className="mono">Result</dt><dd className="case__result">{w.result}</dd>
+                            </dl>
+                            <ul className="tags">{w.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                            {w.slug && <a className="case__more" href={`${BASE}work/${w.slug}/`}>Read the case study →</a>}
+                        </article>
+                    ))}
+                </div>
+                <aside className="register mono" aria-hidden="true">
+                    <p className="register__head"><span>Drawing register</span><span>Selected work</span></p>
+                    <ol className="register__rows">
+                        {work.map((w, i) => (
+                            <li key={w.title} className={step(i, work.length)} style={range(i, work.length)}>
+                                <span>{String(i + 1).padStart(2, "0")}</span><span>{w.title}</span>
+                            </li>
+                        ))}
+                        <li className="register__cursor" />
+                    </ol>
+                    <div className="register__results">
+                        {work.map((w, i) => (
+                            <p key={w.title} className={step(i, work.length)} style={range(i, work.length)}>
+                                <span>Result · {w.client}</span>{w.result}
+                            </p>
+                        ))}
+                    </div>
+                </aside>
             </div>
         </section>
     );
@@ -232,24 +257,33 @@ function Work() {
 function Software() {
     return (
         <section id="software" className="section wrap">
-            <SectionHead num="02" title="Open-source software" note="Python · PyPI" />
-            <div className="oss">
-                {openSource.map((p) => (
-                    <article className="oss__item reveal" key={p.name}>
-                        <div className="oss__top">
-                            <h3 className="oss__name mono">{p.name}</h3>
-                            <span className="oss__kind mono">{p.kind}</span>
+            {/* In scroll mode the section pins and scrolling down slides the row of tools sideways. */}
+            <div className="rack">
+                <div className="rack__stage">
+                    <SectionHead num="02" title="Open-source software" note="Python · PyPI" />
+                    <p className="rack__hint mono" aria-hidden="true"><span>● Sheet pinned</span><span>Scroll down to move the rack →</span></p>
+                    <div className="rack__window">
+                        <div className="oss">
+                            {openSource.map((p) => (
+                                <article className="oss__item reveal" key={p.name}>
+                                    <div className="oss__top">
+                                        <h3 className="oss__name mono">{p.name}</h3>
+                                        <span className="oss__kind mono">{p.kind}</span>
+                                    </div>
+                                    {p.badge && <p className="badge mono">{p.badge}</p>}
+                                    <p className="oss__blurb">{p.blurb}</p>
+                                    <div className="oss__foot">
+                                        <span className="oss__metric mono">{p.metric}</span>
+                                        <span className="oss__links">
+                                            {p.links.map((l) => <ExtLink key={l.href} href={l.href}>{l.label}</ExtLink>)}
+                                        </span>
+                                    </div>
+                                </article>
+                            ))}
                         </div>
-                        {p.badge && <p className="badge mono">{p.badge}</p>}
-                        <p className="oss__blurb">{p.blurb}</p>
-                        <div className="oss__foot">
-                            <span className="oss__metric mono">{p.metric}</span>
-                            <span className="oss__links">
-                                {p.links.map((l) => <ExtLink key={l.href} href={l.href}>{l.label}</ExtLink>)}
-                            </span>
-                        </div>
-                    </article>
-                ))}
+                    </div>
+                    <span className="rack__scale" aria-hidden="true" />
+                </div>
             </div>
         </section>
     );
@@ -260,8 +294,9 @@ function Experience() {
         <section id="experience" className="section wrap">
             <SectionHead num="03" title="Experience" note="2019 → now" />
             <ol className="timeline">
-                {experience.map((e) => (
-                    <li className="timeline__org reveal" key={e.org}>
+                {experience.map((e, i) => (
+                    <li className="timeline__org reveal" key={e.org} style={{ "--i": i }}>
+                        <span className="timeline__sheet mono" aria-hidden="true">Sheet {i + 1} of {experience.length}</span>
                         <div className="timeline__side">
                             <p className="timeline__time mono">{e.roles[e.roles.length - 1].time.split("–")[0].trim()} –<br />{e.roles[0].time.split("–")[1].trim()}</p>
                             <p className="timeline__loc mono">{e.location}</p>
