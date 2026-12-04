@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://panne027.github.io/sitemap.xml
+Sitemap: https://harish-panneerselvam.github.io/sitemap.xml
 
 # Crawl-delay for respectful crawling
 Crawl-delay: 1
