@@ -288,58 +288,64 @@ function Software() {
     );
 }
 
-// Fig. 1 plays the career back; the full roles, education and recognition follow it in the same section.
+// Fig. 1 plays the career back; the full roles, education and recognition sit in a closed panel under it, so Work comes soon after.
 function Experience() {
     return (
         <section id="experience" className="wrap">
             <CareerTrace />
-            <div className="experience-detail">
-                <h3 className="subhead mono">Roles</h3>
-                <ol className="timeline">
-                    {experience.map((e) => (
-                        <li className="timeline__org reveal" key={e.org}>
-                            <div className="timeline__side">
-                                <p className="timeline__time mono">{e.roles[e.roles.length - 1].time.split("–")[0].trim()} –<br />{e.roles[0].time.split("–")[1].trim()}</p>
-                                <p className="timeline__loc mono">{e.location}</p>
-                            </div>
-                            <div className="timeline__main">
-                                <h3 className="timeline__name">{e.org} <span className="timeline__note">{e.orgNote}</span></h3>
-                                {e.roles.map((r) => (
-                                    <div className="role" key={r.title}>
-                                        <p className="role__title"><span>{r.title}</span><span className="mono role__time">{r.time}</span></p>
-                                        <ul className="role__points">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                                    </div>
-                                ))}
-                            </div>
-                        </li>
-                    ))}
-                </ol>
+            <details className="experience-more">
+                <summary className="experience-more__toggle mono">
+                    <span>All roles, education & recognition</span>
+                    <span className="experience-more__count">{experience.length} organisations · {education.length} degrees · {awards.length} awards</span>
+                </summary>
+                <div className="experience-detail">
+                    <h3 className="subhead mono">Roles</h3>
+                    <ol className="timeline">
+                        {experience.map((e) => (
+                            <li className="timeline__org reveal" key={e.org}>
+                                <div className="timeline__side">
+                                    <p className="timeline__time mono">{e.roles[e.roles.length - 1].time.split("–")[0].trim()} –<br />{e.roles[0].time.split("–")[1].trim()}</p>
+                                    <p className="timeline__loc mono">{e.location}</p>
+                                </div>
+                                <div className="timeline__main">
+                                    <h3 className="timeline__name">{e.org} <span className="timeline__note">{e.orgNote}</span></h3>
+                                    {e.roles.map((r) => (
+                                        <div className="role" key={r.title}>
+                                            <p className="role__title"><span>{r.title}</span><span className="mono role__time">{r.time}</span></p>
+                                            <ul className="role__points">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                                        </div>
+                                    ))}
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
 
-                <div className="split">
-                    <div className="reveal">
-                        <h3 className="subhead mono">Education</h3>
-                        <ul className="ledger">
-                            {education.map((ed) => (
-                                <li key={ed.school}>
-                                    <span className="ledger__year mono">{ed.time}</span>
-                                    <span><strong>{ed.degree}</strong>, {ed.school}<br /><span className="muted">{ed.detail}</span></span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                    <div className="reveal">
-                        <h3 className="subhead mono">Recognition</h3>
-                        <ul className="ledger">
-                            {awards.map((a) => (
-                                <li key={a.title}>
-                                    <span className="ledger__year mono">{a.year || "·"}</span>
-                                    <span><strong>{a.title}</strong><br /><span className="muted">{a.note}</span></span>
-                                </li>
-                            ))}
-                        </ul>
+                    <div className="split">
+                        <div className="reveal">
+                            <h3 className="subhead mono">Education</h3>
+                            <ul className="ledger">
+                                {education.map((ed) => (
+                                    <li key={ed.school}>
+                                        <span className="ledger__year mono">{ed.time}</span>
+                                        <span><strong>{ed.degree}</strong>, {ed.school}<br /><span className="muted">{ed.detail}</span></span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div className="reveal">
+                            <h3 className="subhead mono">Recognition</h3>
+                            <ul className="ledger">
+                                {awards.map((a) => (
+                                    <li key={a.title}>
+                                        <span className="ledger__year mono">{a.year || "·"}</span>
+                                        <span><strong>{a.title}</strong><br /><span className="muted">{a.note}</span></span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </details>
         </section>
     );
 }

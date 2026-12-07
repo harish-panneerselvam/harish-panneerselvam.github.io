@@ -330,7 +330,17 @@ strong { font-weight: 600; }
 @media (max-width: 600px) { .oss { grid-template-columns: 1fr; } }
 
 /* Experience: roles, education and recognition, under Fig. 1 */
-.experience-detail { padding-top: clamp(56px, 8vw, 96px); }
+.experience-more { margin-top: 40px; border-block: 1px solid var(--rule-strong); }
+.experience-more__toggle {
+    display: flex; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; padding: 16px 0; cursor: pointer; list-style: none;
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+}
+.experience-more__toggle::-webkit-details-marker { display: none; }
+.experience-more__toggle::before { content: "+"; width: 1ch; color: var(--accent); font-size: 15px; }
+.experience-more[open] > .experience-more__toggle::before { content: "−"; }
+.experience-more__toggle:hover > span:first-child { color: var(--accent); }
+.experience-more__count { margin-left: auto; color: var(--ink-3); letter-spacing: .08em; }
+.experience-detail { padding: 32px 0 56px; }
 .timeline { list-style: none; padding: 0; margin: 0; }
 .timeline__org { display: grid; grid-template-columns: 190px 1fr; gap: 32px; padding: 30px 0; border-bottom: 1px solid var(--rule); }
 .timeline__org:first-child { padding-top: 0; }
