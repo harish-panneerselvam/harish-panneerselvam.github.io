@@ -1,0 +1,719 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Harish Panneer Selvam",
+    "label": "Data science researcher · Senior software engineer",
+    "email": "harishpanselvam@gmail.com",
+    "url": "https://harish-panneerselvam.github.io",
+    "summary": "Data science researcher at the National Laboratory of the Rockies and senior software engineer at Exergi Predictive, building physics-aware ML on vehicle time-series data, and open-source tools for vehicles, defense, and energy.",
+    "location": {
+      "city": "Santa Clara",
+      "region": "CA",
+      "countryCode": "US"
+    },
+    "profiles": [
+      {
+        "network": "github",
+        "url": "https://github.com/harish-panneerselvam"
+      },
+      {
+        "network": "linkedin",
+        "url": "https://www.linkedin.com/in/harish-panneerselvam/"
+      },
+      {
+        "network": "scholar",
+        "url": "https://scholar.google.com/citations?user=DRfQkcUAAAAJ"
+      },
+      {
+        "network": "orcid",
+        "url": "https://orcid.org/0000-0002-9452-8185"
+      },
+      {
+        "network": "researchgate",
+        "url": "https://www.researchgate.net/profile/Harish-Panneer-Selvam"
+      }
+    ],
+    "x-shortName": "H. Panneer Selvam"
+  },
+  "work": [
+    {
+      "name": "National Laboratory of the Rockies",
+      "x-formerly": "NREL",
+      "x-short": "NLR",
+      "position": "Researcher III, Data Science",
+      "location": "Golden, CO (Remote)",
+      "startDate": "2025-08",
+      "highlights": [
+        "Promoted after contributing to 30+ projects at the Center for Integrated Mobility Sciences; won the 2026 NLR President’s Award for Exceptional Performance in commercial vehicle data science and transportation AI research.",
+        "Delivered 12 production tools for multi-million-dollar DOE projects, pairing physics-based vehicle models with ML.",
+        "Revamped the Commercial Vehicle Technologies tool suite and led a campaign for higher-quality scientific software, adopted center-wide; championed AI use in research and product development.",
+        "Entrepreneurial Lead for one of 18 teams in DOE’s Energy I-Corps (Cohort 22): ran 75 customer discovery interviews across logistics and operations-heavy industries, turning operator pain points into product requirements and a validated business model; presented to DOE leadership and members of Congress."
+      ]
+    },
+    {
+      "name": "National Laboratory of the Rockies",
+      "x-formerly": "NREL",
+      "x-short": "NLR",
+      "position": "Researcher II, Data Science",
+      "location": "Golden, CO (Remote)",
+      "startDate": "2023-06",
+      "endDate": "2025-08",
+      "highlights": [
+        "Led development of T3CO, an open-source TCO tool used in 10+ projects with industry and research users.",
+        "Developed ML models for segmentation, classification, and energy and operations insights in FleetDNA, the world’s largest commercial vehicle operations database.",
+        "Earned 9 DOE-recognized Software Records for tools across data fusion, energy insights, simulation, and TCO."
+      ]
+    },
+    {
+      "name": "Exergi Predictive",
+      "x-short": "Exergi",
+      "x-note": "part-time",
+      "position": "Senior Software Engineer",
+      "location": "Saint Paul, MN (Remote)",
+      "startDate": "2021-08",
+      "highlights": [
+        "Secured $3M in SBIR funding (incl. $1M from the Army Applications Laboratory) for robotic combat vehicles.",
+        "Shipped production systems to defense customers: US Army, US Navy, and US Special Operations Command.",
+        "Developed physics-aware ML for tactical vehicle energy management; lead inventor on 2 patent filings.",
+        "Built AWS-hosted REST APIs for tactical vehicle digital twins on live CAN data, with 95% accuracy in field energy trials.",
+        "Won the 2022 Launch Minnesota Innovation Grant for Most Promising Clean Technology in Minnesota.",
+        "Delivered 97%-accurate dead reckoning in GPS-denied environments to US Special Operations Command."
+      ]
+    },
+    {
+      "name": "Ford Motor Company",
+      "x-short": "Ford",
+      "x-note": "via HTC Global Inc",
+      "position": "Artificial Intelligence Engineer",
+      "location": "Dearborn, MI",
+      "startDate": "2021-08",
+      "endDate": "2023-06",
+      "highlights": [
+        "Modernized Ford’s digital manufacturing software (10k+ users), cutting production planning cycle times by 30%.",
+        "Upgraded an NLP rules engine with a 15k-node domain taxonomy, increasing extraction accuracy by 40%.",
+        "Optimized Oracle PL/SQL queries and fixed data quality issues, cutting query response time by 50%."
+      ]
+    },
+    {
+      "name": "University of Minnesota Twin Cities",
+      "x-short": "Minnesota",
+      "position": "Research Specialist, Graduate Research Assistant & Graduate Teaching Assistant",
+      "location": "Minneapolis, MN",
+      "startDate": "2019-12",
+      "endDate": "2021-08",
+      "highlights": [
+        "Developed physics-aware interpretable ensemble ML models, improving vehicle emissions prediction accuracy by 60%.",
+        "Applied LSTM, DNN, and RL models for vehicle battery SOC and SOH forecasting using OBD data.",
+        "Authored graduate-level tutorials on ML for engineering problems, synthesized from a review of 110+ publications."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Minnesota Twin Cities",
+      "x-short": "Minnesota",
+      "studyType": "M.S.",
+      "area": "Mechanical Engineering",
+      "startDate": "2019-09",
+      "endDate": "2021-05",
+      "x-minor": "Electrical & Computer Engineering",
+      "x-thesis": "Physics-Based Artificial Intelligence Models for Vehicle Emissions Prediction"
+    },
+    {
+      "institution": "Indian Institute of Technology Madras",
+      "x-short": "IIT Madras",
+      "studyType": "B.Tech.",
+      "area": "Chemical Engineering",
+      "startDate": "2015-08",
+      "endDate": "2019-07",
+      "x-detail": "Captained Raftar Formula SAE Racing: a 45-member team building 3 racecars; design and fuel-efficiency awards in Italy, Germany, and India."
+    }
+  ],
+  "awards": [
+    {
+      "title": "NLR President’s Award for Exceptional Performance",
+      "date": "2026",
+      "x-dateLabel": "2026",
+      "summary": "Commercial vehicle data science & transportation AI research"
+    },
+    {
+      "title": "R&D 100 Award (team)",
+      "date": "2026",
+      "x-dateLabel": "2026",
+      "summary": "ALTRIOS, a locomotive & rail infrastructure optimization tool"
+    },
+    {
+      "title": "US Patent 12,607,468 granted",
+      "date": "2026",
+      "x-dateLabel": "2026",
+      "summary": "ML-based generation & use of synthetic drive cycles"
+    },
+    {
+      "title": "DOE Energy I-Corps, Cohort 22",
+      "date": "",
+      "x-dateLabel": "",
+      "summary": "Entrepreneurial Lead, one of 18 teams; 75 customer discovery interviews"
+    },
+    {
+      "title": "Launch Minnesota Innovation Grant",
+      "date": "2022",
+      "x-dateLabel": "2022",
+      "summary": "Most Promising Clean Technology in Minnesota (Exergi Predictive)"
+    },
+    {
+      "title": "Formula Student design & fuel-efficiency awards",
+      "date": "2019",
+      "x-dateLabel": "2015–19",
+      "summary": "Raftar Formula Racing: Italy, Germany & India"
+    }
+  ],
+  "publications": [
+    {
+      "name": "Machine learning based generation and use of synthetic drive cycles",
+      "publisher": "US Patent 12,607,468 (granted)",
+      "releaseDate": "2026",
+      "url": "https://patents.google.com/patent/US20250244132A1",
+      "x-type": "patent",
+      "x-authors": "H. Panneer Selvam (lead inventor)",
+      "x-links": [
+        {
+          "label": "Google Patents",
+          "href": "https://patents.google.com/patent/US20250244132A1"
+        }
+      ],
+      "x-onResume": true
+    },
+    {
+      "name": "Machine learning-based energy use prediction",
+      "publisher": "US Patent Application 18/539,710 (published)",
+      "releaseDate": "2025",
+      "url": "https://patents.google.com/patent/US20250198775A1",
+      "x-type": "patent",
+      "x-authors": "H. Panneer Selvam (lead inventor)",
+      "x-links": [
+        {
+          "label": "Google Patents",
+          "href": "https://patents.google.com/patent/US20250198775A1"
+        }
+      ],
+      "x-onResume": true
+    },
+    {
+      "name": "Importance of duty cycle variability in estimating total cost of ownership for vocational battery electric and fuel cell vehicles",
+      "publisher": "SAE Int. J. Sustainable Transportation, Energy, Environment, & Policy 7(2)",
+      "releaseDate": "2026",
+      "url": "https://doi.org/10.4271/13-07-02-0007",
+      "x-type": "journal",
+      "x-authors": "A. Birky, H. Panneer Selvam, C. Sigler, K. Carow, E. Miller, W. Ortmann, M. Tascillo",
+      "x-links": [
+        {
+          "label": "DOI",
+          "href": "https://doi.org/10.4271/13-07-02-0007"
+        }
+      ],
+      "x-onResume": true
+    },
+    {
+      "name": "Quantifying opportunity costs in total cost of ownership: impact on commercial vehicle technology evaluation",
+      "publisher": "Under revision, Journal of Cleaner Production",
+      "releaseDate": "2026",
+      "url": "https://doi.org/10.2139/ssrn.5853959",
+      "x-type": "preprint",
+      "x-authors": "H. Panneer Selvam, A. Birky",
+      "x-links": [
+        {
+          "label": "SSRN",
+          "href": "https://doi.org/10.2139/ssrn.5853959"
+        }
+      ],
+      "x-onResume": true
+    },
+    {
+      "name": "Cold weather impacts on electric school bus performance in Aurora, CO",
+      "publisher": "NLR Fact Sheet",
+      "releaseDate": "2026",
+      "url": "",
+      "x-type": "report",
+      "x-authors": "",
+      "x-links": [],
+      "x-onResume": true
+    },
+    {
+      "name": "Physics-based machine learning framework for predicting NOx emissions from compression ignition engines using on-board diagnostics data",
+      "publisher": "arXiv:2503.05648",
+      "releaseDate": "2025",
+      "url": "https://arxiv.org/abs/2503.05648",
+      "x-type": "preprint",
+      "x-authors": "H. Panneer Selvam, B. Jayaprakash, Y. Li, S. Shekhar, W. F. Northrop",
+      "x-links": [
+        {
+          "label": "arXiv",
+          "href": "https://arxiv.org/abs/2503.05648"
+        }
+      ],
+      "x-onResume": false
+    },
+    {
+      "name": "TCO analysis approach and regional analysis of dWPT for Class 8 tractors",
+      "publisher": "NREL Technical Report",
+      "releaseDate": "2024",
+      "url": "https://doi.org/10.2172/2406868",
+      "x-type": "report",
+      "x-authors": "A. Meintz, A. Birky, C. Sigler, H. Panneer Selvam, P. Alexeenko, E. Miller",
+      "x-links": [
+        {
+          "label": "DOI",
+          "href": "https://doi.org/10.2172/2406868"
+        }
+      ],
+      "x-onResume": true
+    },
+    {
+      "name": "A survey on solving and discovering differential equations using deep neural networks",
+      "publisher": "arXiv:2304.13807",
+      "releaseDate": "2023",
+      "url": "https://arxiv.org/abs/2304.13807",
+      "x-type": "preprint",
+      "x-authors": "H. Jung, J. Gupta, B. Jayaprakash, M. Eagon, H. Panneer Selvam, C. Molnar, W. Northrop, S. Shekhar",
+      "x-links": [
+        {
+          "label": "arXiv",
+          "href": "https://arxiv.org/abs/2304.13807"
+        }
+      ],
+      "x-onResume": false
+    },
+    {
+      "name": "Neural network-based electric vehicle range prediction for smart charging optimization",
+      "publisher": "J. Dynamic Systems, Measurement, and Control 144(1):011110",
+      "releaseDate": "2022",
+      "url": "https://doi.org/10.1115/1.4053306",
+      "x-type": "journal",
+      "x-authors": "M. Eagon, D. Kindem, H. Panneer Selvam, W. Northrop",
+      "x-links": [
+        {
+          "label": "DOI",
+          "href": "https://doi.org/10.1115/1.4053306"
+        }
+      ],
+      "x-onResume": true
+    },
+    {
+      "name": "Prediction of NOx emissions from compression ignition engines using ensemble learning-based models with physical interpretability",
+      "publisher": "SAE Technical Paper 2021-24-0082",
+      "releaseDate": "2021",
+      "url": "https://doi.org/10.4271/2021-24-0082",
+      "x-type": "journal",
+      "x-authors": "H. Panneer Selvam, S. Shekhar, W. Northrop",
+      "x-links": [
+        {
+          "label": "DOI",
+          "href": "https://doi.org/10.4271/2021-24-0082"
+        }
+      ],
+      "x-onResume": true
+    },
+    {
+      "name": "Physics-based artificial intelligence models for vehicle emissions prediction",
+      "publisher": "M.S. Thesis, University of Minnesota",
+      "releaseDate": "2021",
+      "url": "https://conservancy.umn.edu/items/8f031d4d-59e6-4ef6-a6b3-ecde3eb591fb",
+      "x-type": "thesis",
+      "x-authors": "H. Panneer Selvam",
+      "x-links": [
+        {
+          "label": "UMN Conservancy",
+          "href": "https://conservancy.umn.edu/items/8f031d4d-59e6-4ef6-a6b3-ecde3eb591fb"
+        }
+      ],
+      "x-onResume": false
+    },
+    {
+      "name": "Vehicle emissions prediction with physics-aware AI models: preliminary results",
+      "publisher": "AAAI Fall Symposium: Physics-Guided AI",
+      "releaseDate": "2020",
+      "url": "https://arxiv.org/abs/2105.00375",
+      "x-type": "preprint",
+      "x-authors": "H. Panneer Selvam, Y. Li, P. Wang, W. F. Northrop, S. Shekhar",
+      "x-links": [
+        {
+          "label": "arXiv",
+          "href": "https://arxiv.org/abs/2105.00375"
+        }
+      ],
+      "x-onResume": true
+    }
+  ],
+  "projects": [
+    {
+      "name": "ALTRIOS",
+      "description": "Locomotive and rail infrastructure optimization tool. One of the lead developers on the team; 170k+ downloads puts it in the top 6% of all PyPI projects.",
+      "url": "https://github.com/NREL/altrios",
+      "keywords": [
+        "Rail optimization"
+      ],
+      "x-kind": "open-source",
+      "x-badge": "R&D 100 Award · 2026",
+      "x-metric": "170k+ downloads",
+      "x-links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/NREL/altrios"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/altrios/"
+        }
+      ]
+    },
+    {
+      "name": "T3CO",
+      "description": "Open-source total-cost-of-ownership engine for commercial EV and ICE fleets. Led development; used in 10+ projects with industry and research users.",
+      "url": "https://github.com/NREL/T3CO",
+      "keywords": [
+        "Techno-economics"
+      ],
+      "x-kind": "open-source",
+      "x-badge": "",
+      "x-metric": "Lead developer",
+      "x-links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/NREL/T3CO"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/t3co/"
+        },
+        {
+          "label": "Press",
+          "href": "https://www.nrel.gov/news/detail/program/2024/nrels-commercial-electric-vehicle-cost-of-ownership-tool-is-best-in-class-and-free"
+        }
+      ]
+    },
+    {
+      "name": "ramets",
+      "description": "MCP server that cuts AI coding agents’ token use by 42–68% with per-branch, delta-encoded knowledge graphs.",
+      "url": "https://github.com/harish-panneerselvam/ramets",
+      "keywords": [
+        "AI developer tooling"
+      ],
+      "x-kind": "open-source",
+      "x-badge": "",
+      "x-metric": "−42–68% tokens",
+      "x-links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/harish-panneerselvam/ramets"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/ramets/"
+        }
+      ]
+    },
+    {
+      "name": "T3CO-Go",
+      "description": "Interactive web dashboard for TCO scenario analysis and visualization at fleet scale.",
+      "url": "https://pypi.org/project/t3co-go/",
+      "keywords": [
+        "Scenario dashboard"
+      ],
+      "x-kind": "open-source",
+      "x-badge": "",
+      "x-metric": "Author",
+      "x-links": [
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/t3co-go/"
+        },
+        {
+          "label": "DOI",
+          "href": "https://doi.org/10.11578/dc.20250422.3"
+        }
+      ]
+    },
+    {
+      "name": "EVI-InMotion",
+      "description": "Feasibility analysis for in-motion (dynamic wireless) charging of commercial vehicles.",
+      "url": "https://pypi.org/project/evi-inmotion/",
+      "keywords": [
+        "Charging feasibility"
+      ],
+      "x-kind": "open-source",
+      "x-badge": "",
+      "x-metric": "Developer",
+      "x-links": [
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/evi-inmotion/"
+        }
+      ]
+    },
+    {
+      "name": "DriveCAT+",
+      "description": "Drive-cycle analysis metrics for commercial vehicle operational data.",
+      "url": "https://pypi.org/project/drivecatplus/",
+      "keywords": [
+        "Drive-cycle metrics"
+      ],
+      "x-kind": "open-source",
+      "x-badge": "",
+      "x-metric": "Lead developer",
+      "x-links": [
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/drivecatplus/"
+        }
+      ]
+    },
+    {
+      "name": "Route energy & realistic drive-cycle prediction",
+      "entity": "A leading transmission OEM and defense contractor",
+      "description": "An adaptive, low-latency drive-cycle generator that learns road, vehicle, and driver characteristics from minutes of live CAN data and synthesizes realistic speed profiles for any route.",
+      "keywords": [
+        "Generative models",
+        "CAN",
+        "Routing"
+      ],
+      "x-kind": "case-study",
+      "x-org": "Exergi Predictive",
+      "x-result": "97% accuracy on fuel consumption and ETA between any two points on Google Maps routes.",
+      "x-slug": "",
+      "x-onResume": false
+    },
+    {
+      "name": "Robotic Combat Vehicle energy management",
+      "entity": "US Army",
+      "description": "A real-time energy-management digital twin for hybrid tactical vehicles on low-power edge devices, plus RODGR, an edge-deployable physics-aware autoregressive model that generates 100 drive cycles per second. MOSA-compliant REST APIs on AWS/Docker connect to CAN gateways.",
+      "keywords": [
+        "Digital twin",
+        "Edge",
+        "AWS"
+      ],
+      "x-kind": "case-study",
+      "x-org": "Exergi Predictive",
+      "x-result": "95% accuracy in field energy trials; part of $3M in SBIR funding.",
+      "x-slug": "",
+      "x-onResume": true
+    },
+    {
+      "name": "AMMETR: tactical microgrid energy prediction",
+      "entity": "US Navy",
+      "description": "A digital-twin platform for energy tracking and response in tactical microgrids. LSTM, CNN, and random-forest models forecast appliance loads from weather and usage; Bayesian optimization (Optuna) self-tunes genset dispatch.",
+      "keywords": [
+        "Forecasting",
+        "Optimization",
+        "Microgrids"
+      ],
+      "x-kind": "case-study",
+      "x-org": "Exergi Predictive",
+      "x-result": "Genset fuel economy improves day over day.",
+      "x-slug": "",
+      "x-onResume": true
+    },
+    {
+      "name": "GPS-denied dead reckoning",
+      "entity": "US Special Operations Command",
+      "description": "A dead-reckoning algorithm for off-road tactical vehicles driven by dynamic CAN data.",
+      "keywords": [
+        "Localization",
+        "CAN",
+        "Edge"
+      ],
+      "x-kind": "case-study",
+      "x-org": "Exergi Predictive",
+      "x-result": "97% accurate positioning without GPS.",
+      "x-slug": "",
+      "x-onResume": true
+    },
+    {
+      "name": "FleetREDI data pipeline",
+      "entity": "DOE fleet programs",
+      "description": "A suite of 6 tools that takes GPS, OBD-II, and J1939 time-series from raw CAN messages to operational, energy, and prognostic insights. Led on-site installation of 250+ CAN loggers across customer fleets.",
+      "keywords": [
+        "Data engineering",
+        "J1939",
+        "Field ops"
+      ],
+      "x-kind": "case-study",
+      "x-org": "NLR",
+      "x-result": "90% less time from raw CAN to insight.",
+      "x-slug": "fleetredi",
+      "x-onResume": true
+    },
+    {
+      "name": "Fleet electrification case studies",
+      "entity": "9 commercial fleets",
+      "description": "Operational analyses, xEV CAN decoding, TCO modeling, and smart-charge planning, with unsupervised models to segment and classify duty cycles.",
+      "keywords": [
+        "Unsupervised ML",
+        "TCO",
+        "Charging"
+      ],
+      "x-kind": "case-study",
+      "x-org": "NLR",
+      "x-result": "Electrification decisions backed by each fleet’s own data.",
+      "x-slug": "",
+      "x-onResume": true
+    }
+  ],
+  "skills": [
+    {
+      "name": "Time-series",
+      "keywords": [
+        "CAN, J1939, OBD-II & GPS signals",
+        "Forecasting (LSTM, CNN, ensembles)",
+        "Autoregressive generation",
+        "Synthetic drive cycles",
+        "Duty-cycle segmentation & classification",
+        "Dead reckoning from vehicle signals"
+      ]
+    },
+    {
+      "name": "ML & data science",
+      "keywords": [
+        "Physics-aware interpretable AI",
+        "Reinforcement learning",
+        "Ensembles",
+        "Multi-objective optimization",
+        "PyTorch",
+        "TensorFlow",
+        "ONNX",
+        "scikit-learn",
+        "SciPy",
+        "pymoo"
+      ]
+    },
+    {
+      "name": "AI & LLM engineering",
+      "keywords": [
+        "Agentic workflows",
+        "MCP / tool use",
+        "RAG pipelines",
+        "Prompt engineering",
+        "Anthropic, OpenAI & Gemini APIs",
+        "Claude Code",
+        "Cursor"
+      ]
+    },
+    {
+      "name": "Software",
+      "keywords": [
+        "Python (NumPy, pandas, Polars, Dask)",
+        "Rust",
+        "C++",
+        "FastAPI",
+        "Django",
+        "React",
+        "TypeScript",
+        "pytest",
+        "PyPI packaging",
+        "Linux"
+      ]
+    },
+    {
+      "name": "Data & cloud",
+      "keywords": [
+        "PostgreSQL",
+        "ETL",
+        "Docker",
+        "GitHub CI/CD",
+        "AWS (S3, EC2, Lambda, Redshift)",
+        "GCP Cloud Run",
+        "GeoPandas",
+        "OSMnx",
+        "Shapely"
+      ]
+    },
+    {
+      "name": "Vehicles & hardware",
+      "keywords": [
+        "OBD-II & J1939 CAN",
+        "CANedge",
+        "Vector CANalyzer",
+        "MATLAB / Simulink",
+        "Jetson Nano",
+        "Raspberry Pi",
+        "Arduino"
+      ]
+    },
+    {
+      "name": "Mechanical engineering",
+      "keywords": [
+        "Powertrain simulation",
+        "BEV / HEV energy management",
+        "Thermal systems",
+        "Microgrid modeling",
+        "Rail transportation",
+        "Fleet electrification"
+      ]
+    }
+  ],
+  "meta": {
+    "version": "v1.0.0",
+    "lastModified": "2026-11-30",
+    "x-site": {
+      "resumePdf": "Harish_Panneer_Selvam_Resume.pdf",
+      "now": [
+        {
+          "role": "Researcher III, Data Science",
+          "org": "National Laboratory of the Rockies (formerly NREL)"
+        },
+        {
+          "role": "Senior Software Engineer",
+          "org": "Exergi Predictive"
+        }
+      ],
+      "stats": [
+        {
+          "value": "170k+",
+          "label": "PyPI downloads (ALTRIOS)"
+        },
+        {
+          "value": "$3M",
+          "label": "SBIR funding secured"
+        },
+        {
+          "value": "2",
+          "label": "patents as lead inventor (1 granted)"
+        },
+        {
+          "value": "30+",
+          "label": "DOE & industry projects"
+        },
+        {
+          "value": "250+",
+          "label": "CAN loggers deployed in the field"
+        },
+        {
+          "value": "9",
+          "label": "DOE Software Records"
+        }
+      ],
+      "press": [
+        {
+          "title": "NREL’s commercial EV cost-of-ownership tool is best-in-class, and free",
+          "source": "NREL News",
+          "year": "2024",
+          "x-type": "press",
+          "href": "https://www.nrel.gov/news/detail/program/2024/nrels-commercial-electric-vehicle-cost-of-ownership-tool-is-best-in-class-and-free"
+        },
+        {
+          "title": "NREL’s free analysis tool helps fleets calculate TCO for EVs",
+          "source": "Charged EVs",
+          "year": "2024",
+          "x-type": "press",
+          "href": "https://chargedevs.com/newswire/nrels-free-analysis-tool-helps-fleets-calculate-tco-for-evs/"
+        },
+        {
+          "title": "Through the goggles of a graduate: Harish Panneer Selvam",
+          "source": "T5E, IIT Madras",
+          "year": "",
+          "x-type": "press",
+          "href": "https://www.t5eiitm.org/through-the-goggles-of-a-graduate-harish-panneer-selvam/"
+        }
+      ]
+    }
+  }
+}
