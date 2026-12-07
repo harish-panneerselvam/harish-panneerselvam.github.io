@@ -10,19 +10,18 @@ const BASE = import.meta.env.BASE_URL;
 const RESUME_URL = `${BASE}${profile.resume}`;
 
 const NAV = [
+    { id: "experience", label: "Experience" },
     { id: "work", label: "Work" },
     { id: "software", label: "Software" },
-    { id: "experience", label: "Experience" },
     { id: "papers", label: "Papers" },
     { id: "contact", label: "Contact" },
 ];
 // Every section is a sheet of the drawing. The corner stamp shows the one in view.
 const SHEETS = [
     { id: "top", label: "Cover" },
-    { id: "career", label: "Fig. 1 · Career" },
+    { id: "experience", label: "Fig. 1 · Experience" },
     { id: "work", label: "Selected work" },
     { id: "software", label: "Open source" },
-    { id: "experience", label: "Experience" },
     { id: "papers", label: "Papers" },
     { id: "toolbox", label: "Toolbox" },
     { id: "contact", label: "Contact" },
@@ -97,6 +96,10 @@ function Authors({ text }) {
     const [before, after] = text.split(me);
     return <>{before}<strong>{me}</strong>{after}</>;
 }
+
+/** Scroll mode: item i of n is shown for its share of the section's scroll timeline. */
+const range = (i, n) => ({ "--a": `${(i * 100) / n}%`, "--b": `${((i + 1) * 100) / n}%`, "--i": i });
+const step = (i, n) => (i === 0 ? "is-first" : i === n - 1 ? "is-last" : undefined);
 
 /* ---------- sections ---------- */
 
@@ -207,23 +210,44 @@ function Work() {
     return (
         <section id="work" className="section wrap">
             <SectionHead num="01" title="Selected work" note={`${work.length} case studies`} />
-            <div className="cases">
-                {work.map((w, i) => (
-                    <article className="case reveal" key={w.title}>
-                        <p className="case__meta mono">
-                            <span>Case {String(i + 1).padStart(2, "0")}</span>
-                            <span>{w.client}</span>
-                            <span>{w.org}</span>
-                        </p>
-                        <h3 className="case__title">{w.title}</h3>
-                        <dl className="case__body">
-                            <dt className="mono">Built</dt><dd>{w.built}</dd>
-                            <dt className="mono">Result</dt><dd className="case__result">{w.result}</dd>
-                        </dl>
-                        <ul className="tags">{w.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                        {w.slug && <a className="case__more" href={`${BASE}work/${w.slug}/`}>Read the case study →</a>}
-                    </article>
-                ))}
+            {/* In scroll mode the cards scroll on the left while the register on the right stays pinned and follows them. */}
+            <div className="worklist" style={{ "--n": work.length }}>
+                <div className="cases">
+                    {work.map((w, i) => (
+                        <article className="case reveal" key={w.title}>
+                            <p className="case__meta mono">
+                                <span>Case {String(i + 1).padStart(2, "0")}</span>
+                                <span>{w.client}</span>
+                                <span>{w.org}</span>
+                            </p>
+                            <h3 className="case__title">{w.title}</h3>
+                            <dl className="case__body">
+                                <dt className="mono">Built</dt><dd>{w.built}</dd>
+                                <dt className="mono">Result</dt><dd className="case__result">{w.result}</dd>
+                            </dl>
+                            <ul className="tags">{w.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                            {w.slug && <a className="case__more" href={`${BASE}work/${w.slug}/`}>Read the case study →</a>}
+                        </article>
+                    ))}
+                </div>
+                <aside className="register mono" aria-hidden="true">
+                    <p className="register__head"><span>Drawing register</span><span>Selected work</span></p>
+                    <ol className="register__rows">
+                        {work.map((w, i) => (
+                            <li key={w.title} className={step(i, work.length)} style={range(i, work.length)}>
+                                <span>{String(i + 1).padStart(2, "0")}</span><span>{w.title}</span>
+                            </li>
+                        ))}
+                        <li className="register__cursor" />
+                    </ol>
+                    <div className="register__results">
+                        {work.map((w, i) => (
+                            <p key={w.title} className={step(i, work.length)} style={range(i, work.length)}>
+                                <span>Result · {w.client}</span>{w.result}
+                            </p>
+                        ))}
+                    </div>
+                </aside>
             </div>
         </section>
     );
@@ -232,77 +256,96 @@ function Work() {
 function Software() {
     return (
         <section id="software" className="section wrap">
-            <SectionHead num="02" title="Open-source software" note="Python · PyPI" />
-            <div className="oss">
-                {openSource.map((p) => (
-                    <article className="oss__item reveal" key={p.name}>
-                        <div className="oss__top">
-                            <h3 className="oss__name mono">{p.name}</h3>
-                            <span className="oss__kind mono">{p.kind}</span>
+            {/* In scroll mode the section pins and scrolling down slides the row of tools sideways. */}
+            <div className="rack">
+                <div className="rack__stage">
+                    <SectionHead num="02" title="Open-source software" note="Python · PyPI" />
+                    <p className="rack__hint mono" aria-hidden="true"><span>● Sheet pinned</span><span>Scroll down to move the rack →</span></p>
+                    <div className="rack__window">
+                        <div className="oss">
+                            {openSource.map((p) => (
+                                <article className="oss__item reveal" key={p.name}>
+                                    <div className="oss__top">
+                                        <h3 className="oss__name mono">{p.name}</h3>
+                                        <span className="oss__kind mono">{p.kind}</span>
+                                    </div>
+                                    {p.badge && <p className="badge mono">{p.badge}</p>}
+                                    <p className="oss__blurb">{p.blurb}</p>
+                                    <div className="oss__foot">
+                                        <span className="oss__metric mono">{p.metric}</span>
+                                        <span className="oss__links">
+                                            {p.links.map((l) => <ExtLink key={l.href} href={l.href}>{l.label}</ExtLink>)}
+                                        </span>
+                                    </div>
+                                </article>
+                            ))}
                         </div>
-                        {p.badge && <p className="badge mono">{p.badge}</p>}
-                        <p className="oss__blurb">{p.blurb}</p>
-                        <div className="oss__foot">
-                            <span className="oss__metric mono">{p.metric}</span>
-                            <span className="oss__links">
-                                {p.links.map((l) => <ExtLink key={l.href} href={l.href}>{l.label}</ExtLink>)}
-                            </span>
-                        </div>
-                    </article>
-                ))}
+                    </div>
+                    <span className="rack__scale" aria-hidden="true" />
+                </div>
             </div>
         </section>
     );
 }
 
+// Fig. 1 plays the career back; the full roles, education and recognition sit in a closed panel under it, so Work comes soon after.
 function Experience() {
     return (
-        <section id="experience" className="section wrap">
-            <SectionHead num="03" title="Experience" note="2019 → now" />
-            <ol className="timeline">
-                {experience.map((e) => (
-                    <li className="timeline__org reveal" key={e.org}>
-                        <div className="timeline__side">
-                            <p className="timeline__time mono">{e.roles[e.roles.length - 1].time.split("–")[0].trim()} –<br />{e.roles[0].time.split("–")[1].trim()}</p>
-                            <p className="timeline__loc mono">{e.location}</p>
-                        </div>
-                        <div className="timeline__main">
-                            <h3 className="timeline__name">{e.org} <span className="timeline__note">{e.orgNote}</span></h3>
-                            {e.roles.map((r) => (
-                                <div className="role" key={r.title}>
-                                    <p className="role__title"><span>{r.title}</span><span className="mono role__time">{r.time}</span></p>
-                                    <ul className="role__points">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+        <section id="experience" className="wrap">
+            <CareerTrace />
+            <details className="experience-more">
+                <summary className="experience-more__toggle mono">
+                    <span>All roles, education & recognition</span>
+                    <span className="experience-more__count">{experience.length} organisations · {education.length} degrees · {awards.length} awards</span>
+                </summary>
+                <div className="experience-detail">
+                    <h3 className="subhead mono">Roles</h3>
+                    <ol className="timeline">
+                        {experience.map((e) => (
+                            <li className="timeline__org reveal" key={e.org}>
+                                <div className="timeline__side">
+                                    <p className="timeline__time mono">{e.roles[e.roles.length - 1].time.split("–")[0].trim()} –<br />{e.roles[0].time.split("–")[1].trim()}</p>
+                                    <p className="timeline__loc mono">{e.location}</p>
                                 </div>
-                            ))}
-                        </div>
-                    </li>
-                ))}
-            </ol>
+                                <div className="timeline__main">
+                                    <h3 className="timeline__name">{e.org} <span className="timeline__note">{e.orgNote}</span></h3>
+                                    {e.roles.map((r) => (
+                                        <div className="role" key={r.title}>
+                                            <p className="role__title"><span>{r.title}</span><span className="mono role__time">{r.time}</span></p>
+                                            <ul className="role__points">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                                        </div>
+                                    ))}
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
 
-            <div className="split">
-                <div className="reveal">
-                    <h3 className="subhead mono">Education</h3>
-                    <ul className="ledger">
-                        {education.map((ed) => (
-                            <li key={ed.school}>
-                                <span className="ledger__year mono">{ed.time}</span>
-                                <span><strong>{ed.degree}</strong>, {ed.school}<br /><span className="muted">{ed.detail}</span></span>
-                            </li>
-                        ))}
-                    </ul>
+                    <div className="split">
+                        <div className="reveal">
+                            <h3 className="subhead mono">Education</h3>
+                            <ul className="ledger">
+                                {education.map((ed) => (
+                                    <li key={ed.school}>
+                                        <span className="ledger__year mono">{ed.time}</span>
+                                        <span><strong>{ed.degree}</strong>, {ed.school}<br /><span className="muted">{ed.detail}</span></span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div className="reveal">
+                            <h3 className="subhead mono">Recognition</h3>
+                            <ul className="ledger">
+                                {awards.map((a) => (
+                                    <li key={a.title}>
+                                        <span className="ledger__year mono">{a.year || "·"}</span>
+                                        <span><strong>{a.title}</strong><br /><span className="muted">{a.note}</span></span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
                 </div>
-                <div className="reveal">
-                    <h3 className="subhead mono">Recognition</h3>
-                    <ul className="ledger">
-                        {awards.map((a) => (
-                            <li key={a.title}>
-                                <span className="ledger__year mono">{a.year || "·"}</span>
-                                <span><strong>{a.title}</strong><br /><span className="muted">{a.note}</span></span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
+            </details>
         </section>
     );
 }
@@ -324,7 +367,7 @@ function Papers() {
 
     return (
         <section id="papers" className="section wrap">
-            <SectionHead num="04" title="Patents & publications" note={`${records.length} entries`} />
+            <SectionHead num="03" title="Patents & publications" note={`${records.length} entries`} />
             <div className="filters reveal" role="group" aria-label="Filter patents, publications and press">
                 {PUB_FILTERS.map((f) => {
                     const n = f.id === "all" ? records.length : records.filter((p) => pubGroup(p.type) === f.id).length;
@@ -360,7 +403,7 @@ function Papers() {
 function Toolbox() {
     return (
         <section id="toolbox" className="section wrap">
-            <SectionHead num="05" title="Toolbox" note="bill of materials" />
+            <SectionHead num="04" title="Toolbox" note="bill of materials" />
             <div className="bom reveal">
                 {skills.map((s, i) => (
                     <div className="bom__row" key={s.group}>
@@ -385,7 +428,7 @@ function Contact() {
     ];
     return (
         <section id="contact" className="section contact wrap">
-            <SectionHead num="06" title="Contact" />
+            <SectionHead num="05" title="Contact" />
             <div className="contact__body reveal">
                 <p className="contact__line">
                     Have a hard problem with <em>physics</em> in it?
@@ -429,10 +472,9 @@ export default function App() {
             <Nav />
             <main>
                 <Hero />
-                <section id="career" className="wrap"><CareerTrace /></section>
+                <Experience />
                 <Work />
                 <Software />
-                <Experience />
                 <Papers />
                 <Toolbox />
                 <Contact />
