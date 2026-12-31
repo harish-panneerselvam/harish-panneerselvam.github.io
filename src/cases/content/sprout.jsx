@@ -230,12 +230,12 @@ function Agents() {
 const STEPS = [
     {
         n: "01", title: "One load for every center",
-        body: "Staffing data sat in systems that don’t share it, and project controllers reconciled them by hand. SPROUT takes four inputs: the lab’s Hours export, headcount, a funding-risk level for each charge code, and the cost multiplier for each project type. Each upload runs in one database transaction, so either every table changes or none does, and afterwards every center reads the same numbers. Once, the reporting tool cut an export off partway through. The upload treated it as complete and removed about 73% of plans. I traced the cause within a day using read-only queries, then wrote two guards that roll the upload back. One rejects a truncated export; the other stops any upload that would delete most of the existing plans. Both are in review.",
+        body: "Staffing data sat in systems that don’t share it, and project controllers reconciled them by hand. SPROUT takes four inputs: the lab’s Hours export, headcount, a funding-risk level for each charge code, and the cost multiplier for each project type. Each upload runs in one database transaction, so either every table changes or none does, and afterwards every center reads the same numbers. I also wrote two guards that roll an upload back. One rejects an incomplete export; the other stops any upload that would delete most of the existing plans. Both are in review.",
         fig: <Load />, cap: "Schematic: the four inputs pass two guards before anything is written.",
     },
     {
         n: "02", title: "Design the database",
-        body: "The data model has about 74 models across 6 Django apps, held together by about 80 constraints and 41 indexes. A staffing plan is one person on one charge code, and its monthly values are stored as one row per fiscal year: about 1.6 million values across two years, more than an Excel sheet’s 1,048,576-row limit. Each charge code carries a funding-risk level, about 29,000 of them. Five materialized views, refreshed in dependency order after each upload, feed the charts. I wrote a 778-line write-up on the normalisation trade-offs, and a schema review found 79,767 of 119,926 derived rows stale. Schema changes go through 48 migrations so far, with CI gates that fail on migration problems or schema drift; the switch to per-year rows shipped only after a parity check passed.",
+        body: "The data model has about 74 models across 6 Django apps, held together by about 80 constraints and 41 indexes. A staffing plan is one person on one charge code, and its monthly values are stored as one row per fiscal year: about 1.6 million values across two years, more than an Excel sheet’s 1,048,576-row limit. Each charge code carries a funding-risk level, about 29,000 of them. Five materialized views, refreshed in dependency order after each upload, feed the charts. I wrote a 778-line write-up on the normalisation trade-offs. Schema changes go through 48 migrations so far, with CI gates that fail on migration problems or schema drift; the switch to per-year rows shipped only after a parity check passed.",
         fig: <Schema />, cap: "Schematic: the core tables with their row counts, and the views every module reads.",
     },
     {
@@ -296,7 +296,7 @@ export default {
         items: [
             {
                 name: "Checking the data",
-                description: "When a rebuilt upload ran faster than expected, I compared its output side by side with the existing one. The check found about 130 people assigned to the wrong center and 66,394 hours lost to duplicate rows, and both were fixed before merge. Background jobs run on a database-backed worker with a heartbeat, so the app needs no Redis. I also wrote 44 Django management commands for it.",
+                description: "Before merging a rebuilt upload, I compared its output side by side with the existing one and fixed the mismatches. Background jobs run on a database-backed worker with a heartbeat, so the app needs no Redis. I also wrote 44 Django management commands for it.",
             },
             {
                 name: "Upload speed",
@@ -316,7 +316,7 @@ export default {
             },
             {
                 name: "No silent fallbacks",
-                description: "Removing a hard-coded productive-hours default showed that every FY24 value had come from the fallback. A custom lint rule now rejects fallbacks, swallowed exceptions and hard-coded fiscal years.",
+                description: "I removed a hard-coded productive-hours default, and a custom lint rule now rejects fallbacks, swallowed exceptions and hard-coded fiscal years.",
             },
         ],
     },
