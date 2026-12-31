@@ -103,7 +103,7 @@ const STEPS = [
     },
     {
         n: "03", title: "Segment and classify",
-        body: "Unsupervised models split each fleet’s time-series into segments and classify them by duty. I applied this to data from 9 fleets, and built the segmentation and classification models in FleetDNA, the world’s largest commercial-vehicle operations database.",
+        body: "Unsupervised models split each fleet’s time-series into segments and classify them by duty. I applied this to data from 9 fleets, and built Lagrangian hotspot-based segmentation and k-means clustering for FleetDNA, the largest database spanning a wide variety of commercial vehicles.",
         fig: <Segments />, cap: "Schematic: a day of driving split into duty segments.",
     },
     {
@@ -117,7 +117,7 @@ const SPEC = [
     ["Role", "Researcher, Data Science · NLR (formerly NREL)"],
     ["Data", "GPS, OBD-II and J1939 time-series from CAN loggers"],
     ["Field work", "250+ CAN loggers installed on site, tracked in FleetLORE"],
-    ["Scale", "Data from 9 commercial fleets; FleetDNA"],
+    ["Related work", "Segmenting data from 9 fleets; segmentation and clustering for FleetDNA"],
     ["Result", project["x-result"]],
 ];
 
@@ -126,7 +126,7 @@ const RELATED = ["DriveCAT+", "T3CO"].map(tool).filter(Boolean);
 export default {
     stamp: "FleetREDI",
     kicker: `Case study · ${project["x-org"]} (formerly NREL) · ${project.entity}`,
-    title: <>From raw CAN to <em>fleet insight</em></>,
+    title: <>FleetREDI: six tools, 90% less time from raw CAN to insight</>,
     lede: <>
         Commercial fleets weighing electrification need answers from their own trucks, and a CAN logger only gives them hex.
         I built FleetREDI, a suite of six tools that turns GPS, OBD-II and J1939 time-series from raw CAN messages into

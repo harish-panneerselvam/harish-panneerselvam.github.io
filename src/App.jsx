@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowDown, Mail, Github, Linkedin, FileText, Sun, Moon, Menu, X } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowDown, Mail, Github, Linkedin, FileText, Sun, Moon, Menu, X } from "lucide-react";
 import CareerTrace from "./CareerTrace.jsx";
 import { profile, stats, awards } from "./data/profile.js";
 import { experience, education, skills } from "./data/experience.js";
@@ -206,6 +206,15 @@ function Hero() {
     );
 }
 
+// Cards whose project has its own page under /work/<slug>/ end in this button.
+function CaseLink({ slug, name }) {
+    return (
+        <a className="btn case__more" href={`${BASE}work/${slug}/`} aria-label={`Open the full case study: ${name}`}>
+            Open the full case study <ArrowRight aria-hidden="true" />
+        </a>
+    );
+}
+
 function Work() {
     return (
         <section id="work" className="section wrap">
@@ -220,13 +229,13 @@ function Work() {
                                 <span>{w.client}</span>
                                 <span>{w.org}</span>
                             </p>
-                            <h3 className="case__title">{w.title}</h3>
+                            <h3 className="case__title">{w.slug ? <a href={`${BASE}work/${w.slug}/`}>{w.title}</a> : w.title}</h3>
                             <dl className="case__body">
                                 <dt className="mono">Built</dt><dd>{w.built}</dd>
                                 <dt className="mono">Result</dt><dd className="case__result">{w.result}</dd>
                             </dl>
                             <ul className="tags">{w.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                            {w.slug && <a className="case__more" href={`${BASE}work/${w.slug}/`}>Read the case study →</a>}
+                            {w.slug && <CaseLink slug={w.slug} name={w.title} />}
                         </article>
                     ))}
                 </div>
@@ -271,6 +280,7 @@ function Software() {
                                     </div>
                                     {p.badge && <p className="badge mono">{p.badge}</p>}
                                     <p className="oss__blurb">{p.blurb}</p>
+                                    {p.slug && <CaseLink slug={p.slug} name={p.name} />}
                                     <div className="oss__foot">
                                         <span className="oss__metric mono">{p.metric}</span>
                                         <span className="oss__links">
