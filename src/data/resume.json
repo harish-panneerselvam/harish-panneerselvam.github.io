@@ -557,6 +557,36 @@
       "x-result": "Electrification decisions backed by each fleet’s own data.",
       "x-slug": "",
       "x-onResume": true
+    },
+    {
+      "name": "SPROUT: staffing and funding-risk planning",
+      "entity": "Research centers at a national lab",
+      "description": "A Django and PostgreSQL app that loads the lab’s existing exports into one shared staffing plan, shows each person’s planned hours by funding certainty against capacity, and lets managers edit at the same time. Sole developer.",
+      "keywords": [
+        "Django",
+        "PostgreSQL",
+        "AI agent team"
+      ],
+      "x-kind": "case-study",
+      "x-org": "National laboratory",
+      "x-result": "1.6 million monthly plan values in one shared plan, more than an Excel sheet can hold.",
+      "x-slug": "sprout",
+      "x-onResume": false
+    },
+    {
+      "name": "Opportunity Radar",
+      "entity": "Volunteer project",
+      "description": "An AI tool that gathers funding leads from federal portals, SBIR topic lists, consortia, conferences and commercial programs. Claude scores each one for fit and records why, and Python checks validate every board before it is published.",
+      "keywords": [
+        "AI tool",
+        "Next.js",
+        "Python"
+      ],
+      "x-kind": "case-study",
+      "x-org": "Exergi Predictive",
+      "x-result": "41 open leads from six kinds of source, each scored with a written reason.",
+      "x-slug": "radar",
+      "x-onResume": false
     }
   ],
   "skills": [

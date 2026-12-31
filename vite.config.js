@@ -16,6 +16,8 @@ export default defineConfig({
       input: {
         main: page('./index.html'),
         fleetredi: page('./work/fleetredi/index.html'),
+        sprout: page('./work/sprout/index.html'),
+        radar: page('./work/radar/index.html'),
         ramets: page('./work/ramets/index.html'),
       },
     },
