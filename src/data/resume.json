@@ -393,14 +393,15 @@
     },
     {
       "name": "ramets",
-      "description": "MCP server that cuts AI coding agents’ token use by 42–68% with per-branch, delta-encoded knowledge graphs.",
+      "description": "MCP server that cuts AI coding agents’ cost by 42–68% with per-branch, delta-encoded knowledge graphs.",
       "url": "https://github.com/harish-panneerselvam/ramets",
       "keywords": [
         "AI developer tooling"
       ],
       "x-kind": "open-source",
       "x-badge": "",
-      "x-metric": "−42–68% tokens",
+      "x-metric": "−42–68% cost",
+      "x-slug": "ramets",
       "x-links": [
         {
           "label": "GitHub",

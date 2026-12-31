@@ -271,6 +271,7 @@ function Software() {
                                     </div>
                                     {p.badge && <p className="badge mono">{p.badge}</p>}
                                     <p className="oss__blurb">{p.blurb}</p>
+                                    {p.slug && <a className="case__more" href={`${BASE}work/${p.slug}/`}>Read the case study →</a>}
                                     <div className="oss__foot">
                                         <span className="oss__metric mono">{p.metric}</span>
                                         <span className="oss__links">

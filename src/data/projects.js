@@ -10,6 +10,7 @@ export const openSource = resume.projects
         blurb: p.description,
         metric: p["x-metric"],
         links: p["x-links"],
+        slug: p["x-slug"] || undefined,
     }));
 
 // Case studies: problem → what I built → result. `slug` means it has its own page under /work/<slug>/.

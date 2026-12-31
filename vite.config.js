@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         main: page('./index.html'),
         fleetredi: page('./work/fleetredi/index.html'),
+        ramets: page('./work/ramets/index.html'),
       },
     },
   },
